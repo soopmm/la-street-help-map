@@ -18,7 +18,7 @@
       panel211:"<b>找今晚的床位：打 211</b>（24 小时，可安排就近转介）。紧急情况打 911。",
       panelNote:"⛺ 露宿区域只标模糊范围，保护住在那里的人；🚗 安全停车需先登记。",
       footer:"信息最后核实日期见各点位，出发前请电话确认；露宿区域为模糊定位以保护住户安全。地图 © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors。发现信息错误？欢迎到 GitHub 仓库提 Issue 纠正。",
-      noGeo:"此浏览器不支持定位", geoFail:"定位失败，请允许浏览器定位权限" },
+      noGeo:"此浏览器不支持定位", geoFail:"定位失败，请允许浏览器定位权限", addPlace:"➕ 增加地点", fixPlace:"✏️ 更正反映", comments:"💬 评论", comingSoon:"功能即将上线" },
     en: { title:"LA Street Help Map", subtitle:"Free meals · Food · Shelter · Showers · Safe parking — Los Angeles",
       hot211:"📞 Call 211 for beds/food", hotShelter:"Shelter hotline 1-800-548-6047", hot911:"Emergency 911",
       search:"Search name / address…", openNow:"Open now only", nearMe:"📍 Near me",
@@ -31,7 +31,7 @@
       panel211:"<b>Need a bed tonight? Call 211</b> (24 hours, referrals near you). Emergency: 911.",
       panelNote:"⛺ Sleep areas are shown as approximate zones to protect people living there. 🚗 Safe parking requires sign-up first.",
       footer:"Check each place's last-verified date and call ahead. Sleep areas are approximate to protect residents. Map © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. Found an error? Please open an Issue on GitHub.",
-      noGeo:"This browser does not support location", geoFail:"Location failed — please allow location permission" },
+      noGeo:"This browser does not support location", geoFail:"Location failed — please allow location permission", addPlace:"➕ Add a place", fixPlace:"✏️ Report a correction", comments:"💬 Comments", comingSoon:"Coming soon" },
     es: { title:"Mapa de Ayuda LA", subtitle:"Comida gratis · Alimentos · Refugio · Duchas · Estacionamiento seguro — Los Ángeles",
       hot211:"📞 Llame al 211: camas/comida", hotShelter:"Línea de refugios 1-800-548-6047", hot911:"Emergencia 911",
       search:"Buscar nombre / dirección…", openNow:"Solo abiertos ahora", nearMe:"📍 Cerca de mí",
@@ -44,9 +44,10 @@
       panel211:"<b>¿Necesita cama esta noche? Llame al 211</b> (24 horas). Emergencia: 911.",
       panelNote:"⛺ Las zonas para dormir son aproximadas para proteger a las personas. 🚗 El estacionamiento seguro requiere registro previo.",
       footer:"Revise la fecha de verificación de cada lugar y llame antes de ir. Las zonas para dormir son aproximadas. Mapa © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. ¿Un error? Abra un Issue en GitHub.",
-      noGeo:"Este navegador no admite ubicación", geoFail:"No se pudo ubicar: permita el acceso a la ubicación" }
+      noGeo:"Este navegador no admite ubicación", geoFail:"No se pudo ubicar: permita el acceso a la ubicación", addPlace:"➕ Añadir lugar", fixPlace:"✏️ Corregir información", comments:"💬 Comentarios", comingSoon:"Próximamente" }
   };
-  let lang = localStorage.getItem("lang") || (navigator.language.startsWith("es") ? "es" : navigator.language.startsWith("zh") ? "zh" : "en");
+  const deviceLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+  let lang = localStorage.getItem("lang") || (deviceLang.startsWith("es") ? "es" : deviceLang.startsWith("zh") ? "zh" : "en");
   const ui = () => UI[lang];
   function placeText(p) {
     const tr = (window.PLACE_I18N || {})[p.id];
@@ -256,6 +257,9 @@
     $("search").placeholder = ui().search;
     document.querySelector(".now-toggle").lastChild.textContent = " " + ui().openNow;
     $("nearMe").textContent = ui().nearMe;
+    [["btnAdd", ui().addPlace], ["btnFix", ui().fixPlace], ["btnComments", ui().comments]].forEach(([id, label]) => {
+      const b = $(id); b.textContent = label; b.title = ui().comingSoon; b.disabled = true;
+    });
     document.querySelector("footer").textContent = ui().footer;
     document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
     refreshMapData();
