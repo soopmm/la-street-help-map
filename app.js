@@ -5,8 +5,59 @@
     ["shelter", "🛏 住宿", "#4f7cff"], ["daily", "🚿 洗澡日常", "#2bb3a3"], ["help", "🏥 医疗办事", "#9b6dd6"],
     ["parking", "🚗 安全停车", "#5b8c5a"], ["sleep", "⛺ 露宿区域", "#8a7f70"]
   ];
-  const catName = Object.fromEntries(CATS.map(([k, n]) => [k, n.replace(/^\S+\s/, "")]));
+  const UI = {
+    zh: { title:"LA 街友信息站", subtitle:"免费餐 · 领食物 · 住宿 · 洗澡 · 安全停车 — 洛杉矶",
+      hot211:"📞 211 找床位/食物", hotShelter:"庇护热线 1-800-548-6047", hot911:"紧急 911",
+      search:"搜索名称 / 地址…", openNow:"只看现在开放", nearMe:"📍 离我最近",
+      cats:{all:"全部",meal:"🍲 免费餐",food:"🥖 领食物",shelter:"🛏 住宿",daily:"🚿 洗澡日常",help:"🏥 医疗办事",parking:"🚗 安全停车",sleep:"⛺ 露宿区域"},
+      stats:n=>"共 "+n+" 个点位", byDist:"（按距离排序）", laTime:" · 按洛杉矶当地时间判断",
+      open:"● 现在开放", closed:"○ 现在未开放", dist:d=>" · 距你 "+d+" km",
+      none:"没有符合条件的点位。试试取消「只看现在开放」，或直接打 211。",
+      addr:"地址", time:"时间", who:"对象 / 条件", note:"说明", verified:"最后核实", source:"信息来源", callFirst:"出发前请电话确认",
+      panelTitle:"今晚去哪？", panelBody:"点左侧列表或地图上的圆点，查看免费餐、住宿、洗澡和安全停车的地点、时间和注意事项。",
+      panel211:"<b>找今晚的床位：打 211</b>（24 小时，可安排就近转介）。紧急情况打 911。",
+      panelNote:"⛺ 露宿区域只标模糊范围，保护住在那里的人；🚗 安全停车需先登记。",
+      footer:"信息最后核实日期见各点位，出发前请电话确认；露宿区域为模糊定位以保护住户安全。地图 © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors。发现信息错误？欢迎到 GitHub 仓库提 Issue 纠正。",
+      noGeo:"此浏览器不支持定位", geoFail:"定位失败，请允许浏览器定位权限" },
+    en: { title:"LA Street Help Map", subtitle:"Free meals · Food · Shelter · Showers · Safe parking — Los Angeles",
+      hot211:"📞 Call 211 for beds/food", hotShelter:"Shelter hotline 1-800-548-6047", hot911:"Emergency 911",
+      search:"Search name / address…", openNow:"Open now only", nearMe:"📍 Near me",
+      cats:{all:"All",meal:"🍲 Free meals",food:"🥖 Food pickup",shelter:"🛏 Shelter",daily:"🚿 Showers & daily",help:"🏥 Health & help",parking:"🚗 Safe parking",sleep:"⛺ Sleep areas"},
+      stats:n=>n+" places", byDist:" (sorted by distance)", laTime:" · times in Los Angeles local time",
+      open:"● Open now", closed:"○ Closed now", dist:d=>" · "+d+" km away",
+      none:"No places match. Try turning off “Open now only”, or call 211.",
+      addr:"Address", time:"Hours", who:"Who / requirements", note:"Notes", verified:"Last verified", source:"Source", callFirst:"call ahead to confirm",
+      panelTitle:"Where to tonight?", panelBody:"Tap a place in the list or a dot on the map for free meals, shelter, showers and safe parking — with hours and requirements.",
+      panel211:"<b>Need a bed tonight? Call 211</b> (24 hours, referrals near you). Emergency: 911.",
+      panelNote:"⛺ Sleep areas are shown as approximate zones to protect people living there. 🚗 Safe parking requires sign-up first.",
+      footer:"Check each place's last-verified date and call ahead. Sleep areas are approximate to protect residents. Map © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. Found an error? Please open an Issue on GitHub.",
+      noGeo:"This browser does not support location", geoFail:"Location failed — please allow location permission" },
+    es: { title:"Mapa de Ayuda LA", subtitle:"Comida gratis · Alimentos · Refugio · Duchas · Estacionamiento seguro — Los Ángeles",
+      hot211:"📞 Llame al 211: camas/comida", hotShelter:"Línea de refugios 1-800-548-6047", hot911:"Emergencia 911",
+      search:"Buscar nombre / dirección…", openNow:"Solo abiertos ahora", nearMe:"📍 Cerca de mí",
+      cats:{all:"Todo",meal:"🍲 Comida gratis",food:"🥖 Alimentos",shelter:"🛏 Refugio",daily:"🚿 Duchas y diario",help:"🏥 Salud y ayuda",parking:"🚗 Estac. seguro",sleep:"⛺ Zonas para dormir"},
+      stats:n=>n+" lugares", byDist:" (ordenado por distancia)", laTime:" · hora local de Los Ángeles",
+      open:"● Abierto ahora", closed:"○ Cerrado ahora", dist:d=>" · a "+d+" km",
+      none:"Ningún lugar coincide. Pruebe desactivar “Solo abiertos ahora” o llame al 211.",
+      addr:"Dirección", time:"Horario", who:"Para quién / requisitos", note:"Notas", verified:"Última verificación", source:"Fuente", callFirst:"llame antes para confirmar",
+      panelTitle:"¿Dónde esta noche?", panelBody:"Toque un lugar de la lista o un punto del mapa para ver comida gratis, refugio, duchas y estacionamiento seguro, con horarios y requisitos.",
+      panel211:"<b>¿Necesita cama esta noche? Llame al 211</b> (24 horas). Emergencia: 911.",
+      panelNote:"⛺ Las zonas para dormir son aproximadas para proteger a las personas. 🚗 El estacionamiento seguro requiere registro previo.",
+      footer:"Revise la fecha de verificación de cada lugar y llame antes de ir. Las zonas para dormir son aproximadas. Mapa © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. ¿Un error? Abra un Issue en GitHub.",
+      noGeo:"Este navegador no admite ubicación", geoFail:"No se pudo ubicar: permita el acceso a la ubicación" }
+  };
+  let lang = localStorage.getItem("lang") || (navigator.language.startsWith("es") ? "es" : navigator.language.startsWith("zh") ? "zh" : "en");
+  const ui = () => UI[lang];
+  function placeText(p) {
+    const tr = (window.PLACE_I18N || {})[p.id];
+    if (lang !== "zh" && tr && tr[lang]) {
+      const [name, hours, who, note] = tr[lang];
+      return { name, hours, who, note };
+    }
+    return { name: lang === "en" ? p.en : p.name, hours: p.hoursText, who: p.who, note: p.note };
+  }
   const catColor = Object.fromEntries(CATS.map(([k, , c]) => [k, c]));
+  const catLabel = k => ui().cats[k].replace(/^\S+\s/, "");
   let activeCat = "all", query = "", openNowOnly = false, selectedId = null, myPos = null;
 
   const $ = id => document.getElementById(id);
@@ -69,8 +120,8 @@
       }
       const el = document.createElement("div");
       el.className = "marker-wrap";
-      el.innerHTML = '<span class="pin-label">' + esc(p.name) + '</span><span class="pin" style="background:' + catColor[p.cat[0]] + '"></span>';
-      el.title = p.name;
+      el.innerHTML = '<span class="pin-label">' + esc(placeText(p).name) + '</span><span class="pin" style="background:' + catColor[p.cat[0]] + '"></span>';
+      el.title = placeText(p).name; el.dataset.placeId = p.id;
       el.addEventListener("click", () => select(p.id, false));
       const marker = new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(map);
       markers.set(p.id, marker);
@@ -78,50 +129,49 @@
   }
 
   function badges(p) {
-    return p.cat.map(c => '<span class="badge" style="background:' + catColor[c] + '">' + esc(catName[c]) + "</span>").join("");
+    return p.cat.map(c => '<span class="badge" style="background:' + catColor[c] + '">' + esc(catLabel(c)) + "</span>").join("");
   }
   function openTag(p) {
     const o = isOpenNow(p);
-    if (o === true) return ' <span class="open-dot">● 现在开放</span>';
-    if (o === false) return ' <span class="closed-dot">○ 现在未开放</span>';
+    if (o === true) return ' <span class="open-dot">' + ui().open + "</span>";
+    if (o === false) return ' <span class="closed-dot">' + ui().closed + "</span>";
     return "";
   }
 
   function renderFilters() {
     filtersEl.innerHTML = CATS.map(([k, n]) =>
-      '<button type="button" data-cat="' + k + '" class="' + (k === activeCat ? "active" : "") + '">' + n + "</button>").join("");
+      '<button type="button" data-cat="' + k + '" class="' + (k === activeCat ? "active" : "") + '">' + ui().cats[k] + "</button>").join("");
     filtersEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { activeCat = b.dataset.cat; render(); }));
   }
   function renderList() {
     const items = visible();
-    stats.textContent = "共 " + items.length + " 个点位" + (myPos ? "（按距离排序）" : "") + " · 时间为洛杉矶当地时间判断";
+    stats.textContent = ui().stats(items.length) + (myPos ? ui().byDist : "") + ui().laTime;
     listEl.innerHTML = items.length ? items.map(p =>
       '<button type="button" class="card' + (p.id === selectedId ? " active" : "") + '" data-id="' + p.id + '">' +
-      "<strong>" + esc(p.name) + "</strong>" + badges(p) + openTag(p) +
-      "<small>" + esc(p.hoursText) + (p._d != null ? " · 距你 " + p._d.toFixed(1) + " km" : "") + "</small></button>"
-    ).join("") : '<p style="color:var(--muted)">没有符合条件的点位。试试取消「只看现在开放」，或直接打 211。</p>';
+      "<strong>" + esc(placeText(p).name) + "</strong>" + badges(p) + openTag(p) +
+      "<small>" + esc(placeText(p).hours) + (p._d != null ? ui().dist(p._d.toFixed(1)) : "") + "</small></button>"
+    ).join("") : '<p style="color:var(--muted)">' + ui().none + "</p>";
     listEl.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => select(c.dataset.id, true)));
     const ids = new Set(items.map(p => p.id));
     markers.forEach((m, id) => { m.getElement().style.display = ids.has(id) ? "" : "none"; });
   }
   function renderPanel(p) {
     if (!p) {
-      panel.innerHTML = "<h2>今晚去哪？</h2><p>点左侧列表或地图上的圆点，查看免费餐、住宿、洗澡和安全停车的地点、时间和注意事项。</p>" +
-        "<p><b>找今晚的床位：打 211</b>（24 小时，可安排就近转介）。紧急情况打 911。</p>" +
-        "<p>⛺ 露宿区域只标模糊范围，保护住在那里的人；🚗 安全停车需先登记。</p>";
+      panel.innerHTML = "<h2>" + ui().panelTitle + "</h2><p>" + ui().panelBody + "</p><p>" + ui().panel211 + "</p><p>" + ui().panelNote + "</p>";
       return;
     }
+    const tx = placeText(p);
     panel.innerHTML =
       badges(p) + openTag(p) +
-      "<h2>" + esc(p.name) + '</h2><div class="en">' + esc(p.en) + "</div>" +
-      '<div class="row"><b>地址</b>' + esc(p.addr) + "</div>" +
-      '<div class="row"><b>时间</b>' + esc(p.hoursText) + "</div>" +
-      '<div class="row"><b>对象 / 条件</b>' + esc(p.who) + "</div>" +
-      '<div class="row"><b>说明</b>' + esc(p.note) + "</div>" +
+      "<h2>" + esc(tx.name) + '</h2><div class="en">' + esc(lang === "zh" ? p.en : p.name) + "</div>" +
+      '<div class="row"><b>' + ui().addr + "</b>" + esc(p.addr) + "</div>" +
+      '<div class="row"><b>' + ui().time + "</b>" + esc(tx.hours) + "</div>" +
+      '<div class="row"><b>' + ui().who + "</b>" + esc(tx.who) + "</div>" +
+      '<div class="row"><b>' + ui().note + "</b>" + esc(tx.note) + "</div>" +
       (p.phone ? '<a class="call" href="tel:' + esc(p.phone.replace(/[^0-9+]/g, "")) + '">📞 ' + esc(p.phone) + "</a>" : "") +
-      '<div class="row" style="color:var(--muted);font-size:13px">最后核实：' + esc(p.verified) +
-      (p.source ? ' · <a href="' + esc(p.source) + '" target="_blank" rel="noopener">信息来源</a>' : "") +
-      " · 出发前请电话确认</div>";
+      '<div class="row" style="color:var(--muted);font-size:13px">' + ui().verified + ": " + esc(p.verified) +
+      (p.source ? ' · <a href="' + esc(p.source) + '" target="_blank" rel="noopener">' + ui().source + "</a>" : "") +
+      " · " + ui().callFirst + "</div>";
   }
   function select(id, fly) {
     const p = places.find(x => x.id === id);
@@ -144,16 +194,38 @@
   $("search").addEventListener("input", e => { query = e.target.value; renderList(); });
   $("openNow").addEventListener("change", e => { openNowOnly = e.target.checked; renderList(); });
   $("nearMe").addEventListener("click", () => {
-    if (!navigator.geolocation) { alert("此浏览器不支持定位"); return; }
+    if (!navigator.geolocation) { alert(ui().noGeo); return; }
     navigator.geolocation.getCurrentPosition(pos => {
       myPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       map.flyTo({ center: [myPos.lng, myPos.lat], zoom: 12 });
       renderList();
-    }, () => alert("定位失败，请允许浏览器定位权限"));
+    }, () => alert(ui().geoFail));
   });
 
+  function applyLang() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.querySelector("header h1").textContent = ui().title;
+    document.querySelector("header p").textContent = ui().subtitle;
+    const links = document.querySelectorAll(".hotlines a");
+    links[0].textContent = ui().hot211; links[1].textContent = ui().hotShelter; links[2].textContent = ui().hot911;
+    $("search").placeholder = ui().search;
+    document.querySelector(".now-toggle").lastChild.textContent = " " + ui().openNow;
+    $("nearMe").textContent = ui().nearMe;
+    document.querySelector("footer").textContent = ui().footer;
+    document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    markers.forEach((m, id) => {
+      const p = places.find(x => x.id === id);
+      const label = m.getElement().querySelector(".pin-label");
+      if (label && p) label.textContent = placeText(p).name;
+    });
+    render();
+    renderPanel(places.find(x => x.id === selectedId) || null);
+  }
+  document.querySelectorAll(".lang-switch button").forEach(b =>
+    b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("lang", lang); applyLang(); }));
+
   addMarkers();
-  render();
+  applyLang();
   const initial = location.hash.replace("#", "");
   if (places.some(p => p.id === initial)) select(initial, true); else renderPanel(null);
 })();
