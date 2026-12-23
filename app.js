@@ -99,7 +99,8 @@
     const get = k => parts.find(x => x.type === k).value;
     const day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
     const mins = Number(get("hour")) * 60 + Number(get("minute"));
-    return p.hours.some(([days, a, b]) => {
+    const ranges = Array.isArray(p.hours[0]) && typeof p.hours[1] === "string" ? [p.hours] : p.hours;
+    return ranges.some(([days, a, b]) => {
       const [ah, am] = a.split(":").map(Number), [bh, bm] = b.split(":").map(Number);
       return days.includes(day) && mins >= ah * 60 + am && mins <= bh * 60 + bm;
     });
