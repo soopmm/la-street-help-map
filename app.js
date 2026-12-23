@@ -17,7 +17,7 @@
       panelTitle:"今晚去哪？", panelBody:"点左侧列表或地图上的圆点，查看免费餐、住宿、洗澡和安全停车的地点、时间和注意事项。",
       panel211:"<b>找今晚的床位：打 211</b>（24 小时，可安排就近转介）。紧急情况打 911。",
       panelNote:"⛺ 露宿区域只标模糊范围，保护住在那里的人；🚗 安全停车需先登记。",
-      footer:"信息最后核实日期见各点位，出发前请电话确认；露宿区域为模糊定位以保护住户安全。地图 © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors。发现信息错误？欢迎到 GitHub 仓库提 Issue 纠正。",
+      footer:"免责声明：本站信息来自机构官网与政府公开名单，仅供参考，时间、床位和资格可能随时变化，不保证可用，出发前请电话确认；紧急情况打 911。本站与所列机构无隶属关系。隐私：定位仅在你的浏览器本地计算距离，不收集、不上传、不存储。露宿区域为模糊定位以保护住户安全。地图 © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors。信息有误或机构希望下架？欢迎到 GitHub 仓库提 Issue。",
       noGeo:"此浏览器不支持定位", geoFail:"定位失败，请允许浏览器定位权限", addPlace:"➕ 增加地点", fixPlace:"✏️ 更正反映", comments:"💬 评论", comingSoon:"功能即将上线" },
     en: { title:"LA Street Help Map", subtitle:"Free meals · Food · Shelter · Showers · Safe parking — Los Angeles",
       hot211:"📞 Call 211 for beds/food", hotShelter:"Shelter hotline 1-800-548-6047", hot911:"Emergency 911",
@@ -30,7 +30,7 @@
       panelTitle:"Where to tonight?", panelBody:"Tap a place in the list or a dot on the map for free meals, shelter, showers and safe parking — with hours and requirements.",
       panel211:"<b>Need a bed tonight? Call 211</b> (24 hours, referrals near you). Emergency: 911.",
       panelNote:"⛺ Sleep areas are shown as approximate zones to protect people living there. 🚗 Safe parking requires sign-up first.",
-      footer:"Check each place's last-verified date and call ahead. Sleep areas are approximate to protect residents. Map © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. Found an error? Please open an Issue on GitHub.",
+      footer:"Disclaimer: Information comes from provider websites and public government lists, for reference only. Hours, beds and eligibility can change and availability is not guaranteed — call ahead. Emergency: 911. This site is not affiliated with the listed organizations. Privacy: location is used only in your browser to sort by distance; nothing is collected, uploaded or stored. Sleep areas are approximate to protect residents. Map © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. Found an error, or want a listing removed? Please open an Issue on GitHub.",
       noGeo:"This browser does not support location", geoFail:"Location failed — please allow location permission", addPlace:"➕ Add a place", fixPlace:"✏️ Report a correction", comments:"💬 Comments", comingSoon:"Coming soon" },
     es: { title:"Mapa de Ayuda LA", subtitle:"Comida gratis · Alimentos · Refugio · Duchas · Estacionamiento seguro — Los Ángeles",
       hot211:"📞 Llame al 211: camas/comida", hotShelter:"Línea de refugios 1-800-548-6047", hot911:"Emergencia 911",
@@ -43,7 +43,7 @@
       panelTitle:"¿Dónde esta noche?", panelBody:"Toque un lugar de la lista o un punto del mapa para ver comida gratis, refugio, duchas y estacionamiento seguro, con horarios y requisitos.",
       panel211:"<b>¿Necesita cama esta noche? Llame al 211</b> (24 horas). Emergencia: 911.",
       panelNote:"⛺ Las zonas para dormir son aproximadas para proteger a las personas. 🚗 El estacionamiento seguro requiere registro previo.",
-      footer:"Revise la fecha de verificación de cada lugar y llame antes de ir. Las zonas para dormir son aproximadas. Mapa © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. ¿Un error? Abra un Issue en GitHub.",
+      footer:"Aviso: La información proviene de sitios web de las organizaciones y listas públicas del gobierno, solo como referencia. Horarios, camas y requisitos pueden cambiar y no se garantiza disponibilidad: llame antes de ir. Emergencia: 911. Este sitio no está afiliado a las organizaciones listadas. Privacidad: la ubicación solo se usa en su navegador para ordenar por distancia; no se recopila, sube ni guarda nada. Las zonas para dormir son aproximadas. Mapa © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors. ¿Un error o desea retirar un lugar? Abra un Issue en GitHub.",
       noGeo:"Este navegador no admite ubicación", geoFail:"No se pudo ubicar: permita el acceso a la ubicación", addPlace:"➕ Añadir lugar", fixPlace:"✏️ Corregir información", comments:"💬 Comentarios", comingSoon:"Próximamente" }
   };
   const deviceLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
