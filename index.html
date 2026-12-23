@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LA 街友信息站 · Los Angeles Street Help Map</title>
+  <meta name="description" content="洛杉矶免费餐、食物发放、住宿、洗澡、安全停车与露宿区域信息地图。紧急打 911，找床位打 211。" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>LA 街友信息站</h1>
+      <p>免费餐 · 领食物 · 住宿 · 洗澡 · 安全停车 — 洛杉矶</p>
+    </div>
+    <div class="hotlines">
+      <a href="tel:211">📞 211 找床位/食物</a>
+      <a href="tel:18005486047">庇护热线 1-800-548-6047</a>
+      <a class="emergency" href="tel:911">紧急 911</a>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="tools">
+        <input id="search" type="search" placeholder="搜索名称 / 地址…" />
+        <label class="now-toggle"><input id="openNow" type="checkbox" /> 只看现在开放</label>
+        <button id="nearMe" type="button">📍 离我最近</button>
+      </div>
+      <nav id="filters" class="filters"></nav>
+      <div id="stats" class="stats"></div>
+      <div id="list" class="list"></div>
+    </aside>
+    <section class="map-wrap">
+      <div id="map"></div>
+      <article id="panel" class="panel"></article>
+    </section>
+  </main>
+  <footer>
+    信息最后核实日期见各点位，出发前请电话确认；露宿区域为模糊定位以保护住户安全。地图 © OpenFreeMap © OpenMapTiles © OpenStreetMap contributors。
+    发现信息错误？欢迎到 GitHub 仓库提 Issue 纠正。
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="data/places.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
