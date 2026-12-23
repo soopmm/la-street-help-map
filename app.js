@@ -102,34 +102,78 @@
     return items;
   }
 
-  const markers = new Map();
+  // 点位用 GeoJSON 图层渲染（与底图同一投影），不再用 HTML 标记，避免错位漂移
+  let layersReady = false;
+  function pointsData() {
+    return { type: "FeatureCollection", features: places.map(p => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [p.lng, p.lat] },
+      properties: { id: p.id, color: catColor[p.cat[0]], name: placeText(p).name }
+    })) };
+  }
+  function selectedData() {
+    const p = places.find(x => x.id === selectedId);
+    return { type: "FeatureCollection", features: p ? [{
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [p.lng, p.lat] },
+      properties: { id: p.id, name: placeText(p).name }
+    }] : [] };
+  }
   function addMarkers() {
-    places.forEach(p => {
-      if (p.radius) { // 模糊区域：画半透明圆，不标精确点
-        const srcId = "area-" + p.id;
-        const circle = [];
+    const draw = () => {
+      if (layersReady) return; layersReady = true;
+      // 模糊区域圆圈
+      places.filter(p => p.radius).forEach(p => {
+        const srcId = "area-" + p.id, circle = [];
         for (let i = 0; i <= 48; i++) {
-          const t = i / 48 * 2 * Math.PI;
-          circle.push([p.lng + (p.radius / 111320 / Math.cos(p.lat * Math.PI / 180)) * Math.cos(t),
-                       p.lat + (p.radius / 110540) * Math.sin(t)]);
+          const a = i / 48 * 2 * Math.PI;
+          circle.push([p.lng + (p.radius / 111320 / Math.cos(p.lat * Math.PI / 180)) * Math.cos(a),
+                       p.lat + (p.radius / 110540) * Math.sin(a)]);
         }
-        const draw = () => {
-          if (map.getSource(srcId)) return;
-          map.addSource(srcId, { type: "geojson", data: { type: "Feature", geometry: { type: "Polygon", coordinates: [circle] } } });
-          map.addLayer({ id: srcId + "-fill", type: "fill", source: srcId, paint: { "fill-color": catColor[p.cat[0]], "fill-opacity": 0.22 } });
-          map.addLayer({ id: srcId + "-line", type: "line", source: srcId, paint: { "line-color": catColor[p.cat[0]], "line-width": 2, "line-dasharray": [3, 2] } });
-          map.on("click", srcId + "-fill", () => select(p.id, false));
-        };
-        if (map.loaded()) draw(); else map.on("load", draw);
-      }
-      const el = document.createElement("div");
-      el.className = "marker-wrap";
-      el.innerHTML = '<span class="pin-label">' + esc(placeText(p).name) + '</span><span class="pin" style="background:' + catColor[p.cat[0]] + '"></span>';
-      el.title = placeText(p).name; el.dataset.placeId = p.id;
-      el.addEventListener("click", () => select(p.id, false));
-      const marker = new maplibregl.Marker({ element: el }).setLngLat([p.lng, p.lat]).addTo(map);
-      markers.set(p.id, marker);
-    });
+        map.addSource(srcId, { type: "geojson", data: { type: "Feature", geometry: { type: "Polygon", coordinates: [circle] } } });
+        map.addLayer({ id: srcId + "-fill", type: "fill", source: srcId, paint: { "fill-color": catColor[p.cat[0]], "fill-opacity": 0.22 } });
+        map.addLayer({ id: srcId + "-line", type: "line", source: srcId, paint: { "line-color": catColor[p.cat[0]], "line-width": 2, "line-dasharray": [3, 2] } });
+        map.on("click", srcId + "-fill", () => select(p.id, false));
+      });
+      // 全部点位圆点
+      map.addSource("places", { type: "geojson", data: pointsData() });
+      map.addLayer({ id: "places-circle", type: "circle", source: "places", paint: {
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 6, 13, 9],
+        "circle-color": ["get", "color"],
+        "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
+      // 选中高亮：闪烁光圈 + 名称标签
+      map.addSource("selected", { type: "geojson", data: selectedData() });
+      map.addLayer({ id: "selected-halo", type: "circle", source: "selected", paint: {
+        "circle-radius": 18, "circle-color": "#f4c95d", "circle-opacity": 0.45,
+        "circle-stroke-color": "#f4c95d", "circle-stroke-width": 2 } });
+      map.addLayer({ id: "selected-label", type: "symbol", source: "selected", layout: {
+        "text-field": ["get", "name"], "text-size": 15,
+        "text-font": ["Noto Sans Bold", "Noto Sans Regular"],
+        "text-offset": [0, -1.6], "text-anchor": "bottom", "text-allow-overlap": true },
+        paint: { "text-color": "#f4c95d", "text-halo-color": "rgba(13,18,36,0.95)", "text-halo-width": 2 } });
+      map.on("click", "places-circle", e => {
+        if (e.features && e.features[0]) select(e.features[0].properties.id, false);
+      });
+      map.on("mouseenter", "places-circle", () => map.getCanvas().style.cursor = "pointer");
+      map.on("mouseleave", "places-circle", () => map.getCanvas().style.cursor = "");
+      // 选中光圈闪烁动画
+      let phase = 0;
+      (function pulse() {
+        phase += 0.08;
+        if (map.getLayer("selected-halo")) {
+          map.setPaintProperty("selected-halo", "circle-radius", 15 + Math.sin(phase) * 6);
+          map.setPaintProperty("selected-halo", "circle-opacity", 0.35 + Math.abs(Math.sin(phase)) * 0.35);
+        }
+        requestAnimationFrame(pulse);
+      })();
+      renderList();
+    };
+    if (map.loaded()) draw(); else map.on("load", draw);
+  }
+  function refreshMapData() {
+    if (!layersReady) return;
+    const src = map.getSource("places"); if (src) src.setData(pointsData());
+    const sel = map.getSource("selected"); if (sel) sel.setData(selectedData());
   }
 
   function badges(p) {
@@ -156,8 +200,9 @@
       "<small>" + esc(placeText(p).hours) + (p._d != null ? ui().dist(p._d.toFixed(1)) : "") + "</small></button>"
     ).join("") : '<p style="color:var(--muted)">' + ui().none + "</p>";
     listEl.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => select(c.dataset.id, true)));
-    const ids = new Set(items.map(p => p.id));
-    markers.forEach((m, id) => { m.getElement().style.display = ids.has(id) ? "" : "none"; });
+    if (layersReady && map.getLayer("places-circle")) {
+      map.setFilter("places-circle", ["in", ["get", "id"], ["literal", items.map(p => p.id)]]);
+    }
   }
   function renderPanel(p) {
     if (!p) {
@@ -181,11 +226,7 @@
     const p = places.find(x => x.id === id);
     if (!p) return;
     selectedId = id;
-    markers.forEach((m, mid) => {
-      const el = m.getElement();
-      el.classList.remove("selected");
-      if (mid === id) { void el.offsetWidth; el.classList.add("selected"); }
-    });
+    refreshMapData();
     renderPanel(p); renderList();
     if (fly) {
       const offset = window.innerWidth > 900 ? [-230, 0] : [0, -140];
@@ -217,11 +258,7 @@
     $("nearMe").textContent = ui().nearMe;
     document.querySelector("footer").textContent = ui().footer;
     document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
-    markers.forEach((m, id) => {
-      const p = places.find(x => x.id === id);
-      const label = m.getElement().querySelector(".pin-label");
-      if (label && p) label.textContent = placeText(p).name;
-    });
+    refreshMapData();
     render();
     renderPanel(places.find(x => x.id === selectedId) || null);
   }
