@@ -70,6 +70,10 @@
     attributionControl: { compact: true }
   });
   map.addControl(new maplibregl.NavigationControl(), "bottom-right");
+  // 容器尺寸变化时同步画布，防止标记投影与底图错位（点位“跑进海里”）
+  map.on("load", () => map.resize());
+  window.addEventListener("resize", () => map.resize());
+  if (window.ResizeObserver) new ResizeObserver(() => map.resize()).observe(document.getElementById("map"));
   map.addControl(new maplibregl.GeolocateControl({ trackUserLocation: false }), "bottom-right");
 
   function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
