@@ -90,8 +90,8 @@ window.PLACE_I18N = {
     es: ["LAHSA y 211 LA", "Línea 211 las 24 horas; línea de refugios de LAHSA 1-800-548-6047", "Todas las personas", "Para encontrar cama esta noche, llame primero al 211: siga las opciones de comida/refugio de emergencia; pueden referirlo cerca y ayudar con transporte. La oficina no es un refugio. En una emergencia, llame al 911."]
   },
   "parking-downtown": {
-    en: ["Safe Parking LA – Downtown (area)", "Every night about 7:30pm-7:30am", "People living in their cars; must register (driver's license + vehicle papers; immigration status is NOT checked)", "Security, restrooms, and hand-washing on site. Apply first by phone (323) 210-3375 or email intakes@safeparkingla.org. Do NOT just drive to the lot. Exact lot is given after you register."],
-    es: ["Safe Parking LA – Downtown (área aproximada)", "Cada noche aprox. 19:30-7:30", "Personas que viven en su auto; debe registrarse (licencia de conducir + papeles del vehículo; NO se revisa el estatus migratorio)", "Seguridad, baños y lavado de manos en el lugar. Regístrese primero por teléfono (323) 210-3375 o correo intakes@safeparkingla.org. NO vaya directo al estacionamiento. El lugar exacto se da después del registro."]
+    en: ["Safe Parking LA – Downtown (area)", "Every night about 7:30pm-7:30am", "People living in their cars; must register (driver's license + vehicle papers; immigration status is NOT checked)", "Security, restrooms, and hand-washing on site. Apply first by phone (323) 210-3375 or email warmline@safeparkingla.org. Do NOT just drive to the lot. Exact lot is given after you register."],
+    es: ["Safe Parking LA – Downtown (área aproximada)", "Cada noche aprox. 19:30-7:30", "Personas que viven en su auto; debe registrarse (licencia de conducir + papeles del vehículo; NO se revisa el estatus migratorio)", "Seguridad, baños y lavado de manos en el lugar. Regístrese primero por teléfono (323) 210-3375 o correo warmline@safeparkingla.org. NO vaya directo al estacionamiento. El lugar exacto se da después del registro."]
   },
   "parking-hollywood": {
     en: ["Safe Parking LA – Hollywood (area)", "Every night about 7:30pm-7:30am", "Adults, families, and youth living in their cars; must register", "Register first by phone (323) 210-3375; the lot has security and restrooms. Exact lot is given after you register; do not just drive there."],
@@ -258,3 +258,721 @@ window.PLACE_I18N = {
     es: ["Safe Parking – Westlake (área aproximada)", "Cada noche 19:00-7:00; se permiten casas rodantes (RV)", "Personas que viven en su auto; debe registrarse. Se permiten RV.", "Estacionamiento seguro al oeste del centro. Regístrese primero por teléfono (424) 343-7752; el lugar exacto se da después del registro. No vaya directo."]
   }
 };
+
+Object.assign(window.PLACE_I18N, {
+ "act-palmdale": {
+  "en": [
+   "ACT Winter Shelter – Palmdale",
+   "All winter through March 31: Mon–Fri 5:00 PM–7:00 AM next day (line up at 4:30 PM), 24 hours on weekends",
+   "Adults 18+, men and women separate, 35 beds",
+   "Walk-ins welcome, limit of two bags; you can also call 211 to arrange transport. Call 1-800-548-6047 before going to confirm a bed"
+  ],
+  "es": [
+   "Refugio de invierno ACT – Palmdale",
+   "Todo el invierno hasta el 31 de marzo: lun–vie 17:00–7:00 del día siguiente (fila a las 16:30), 24 horas los fines de semana",
+   "Adultos mayores de 18 años, hombres y mujeres por separado, 35 camas",
+   "Puede llegar directamente, límite de dos bolsas; también puede llamar al 211 para organizar transporte. Llame al 1-800-548-6047 antes de ir para confirmar cama"
+  ]
+ },
+ "whittier-first-day": {
+  "en": [
+   "Whittier First Day",
+   "All winter through March 31, 24 hours (11 beds)",
+   "Adults",
+   "Very few beds — call first or call 1-800-548-6047 to confirm; limit of two bags"
+  ],
+  "es": [
+   "Whittier First Day",
+   "Todo el invierno hasta el 31 de marzo, 24 horas (11 camas)",
+   "Adultos",
+   "Muy pocas camas: llame primero o llame al 1-800-548-6047 para confirmar; límite de dos bolsas"
+  ]
+ },
+ "av-ymca-shelter": {
+  "en": [
+   "Antelope Valley Family YMCA – Emergency Shelter",
+   "Open only when activated for extreme cold / heavy rain — not open every night",
+   "People experiencing homelessness; meals and showers included",
+   "You must call 211 or 1-800-548-6047 before going to confirm it is activated that night"
+  ],
+  "es": [
+   "YMCA familiar de Antelope Valley – Refugio de emergencia",
+   "Abierto solo cuando se activa por frío extremo / lluvias fuertes; no abre todas las noches",
+   "Personas sin hogar; incluye comidas y duchas",
+   "Debe llamar al 211 o al 1-800-548-6047 antes de ir para confirmar si se activa esa noche"
+  ]
+ },
+ "sunland-rec-shelter": {
+  "en": [
+   "Sunland Recreation Center – Storm Shelter",
+   "Open only when weather-activated",
+   "Storm / extreme-cold evacuation shelter",
+   "Call 211 first to confirm it is open that night and ask about pets; do not just go and wait"
+  ],
+  "es": [
+   "Centro recreativo de Sunland – Refugio por tormenta",
+   "Abierto solo cuando se activa por el clima",
+   "Refugio de evacuación por tormenta / frío extremo",
+   "Llame primero al 211 para confirmar si abre esa noche y preguntar por mascotas; no vaya directamente a esperar"
+  ]
+ },
+ "stoner-rec-shelter": {
+  "en": [
+   "Stoner Recreation Center – Storm Shelter",
+   "Open only when weather-activated",
+   "Storm evacuation shelter; pets allowed",
+   "Call 211 first to confirm it is open that night"
+  ],
+  "es": [
+   "Centro recreativo Stoner – Refugio por tormenta (zona oeste)",
+   "Abierto solo cuando se activa por el clima",
+   "Refugio de evacuación por tormenta; se permiten mascotas",
+   "Llame primero al 211 para confirmar si abre esa noche"
+  ]
+ },
+ "pan-pacific-shelter": {
+  "en": [
+   "Pan Pacific Park Recreation Center – Storm Shelter",
+   "Open only when weather-activated",
+   "Storm evacuation shelter",
+   "Call 211 first to confirm it is open that night"
+  ],
+  "es": [
+   "Centro recreativo del parque Pan Pacific – Refugio por tormenta",
+   "Abierto solo cuando se activa por el clima",
+   "Refugio de evacuación por tormenta",
+   "Llame primero al 211 para confirmar si abre esa noche"
+  ]
+ },
+ "sierra-madre-ymca-shelter": {
+  "en": [
+   "Pasadena-Sierra Madre YMCA – Storm Shelter",
+   "Open only when weather-activated; showers available",
+   "Storm shelter; pets can be accommodated",
+   "Call 211 first to confirm it is open that night"
+  ],
+  "es": [
+   "YMCA de Pasadena-Sierra Madre – Refugio por tormenta",
+   "Abierto solo cuando se activa por el clima; hay duchas",
+   "Refugio por tormenta; pueden alojar mascotas",
+   "Llame primero al 211 para confirmar si abre esa noche"
+  ]
+ },
+ "castaic-shelter": {
+  "en": [
+   "Castaic Sports Complex – Storm Shelter",
+   "Open only when weather-activated; showers available",
+   "Storm shelter; service dogs allowed inside",
+   "Call 211 first to confirm it is open that night"
+  ],
+  "es": [
+   "Complejo deportivo de Castaic – Refugio por tormenta",
+   "Abierto solo cuando se activa por el clima; hay duchas",
+   "Refugio por tormenta; se permiten perros de servicio en el interior",
+   "Llame primero al 211 para confirmar si abre esa noche"
+  ]
+ },
+ "friends-bad-weather": {
+  "en": [
+   "Friends In Deed – Bad Weather Shelter",
+   "December through end of April, weather-activated nights only: line up 6:30 PM, doors 7:30 PM, closes 7:30 AM next day",
+   "Adults experiencing homelessness; walk-ins can line up",
+   "Entrance is behind the church on the Locust St side; call 1-888-915-8111 first to check whether it opens that night"
+  ],
+  "es": [
+   "Friends In Deed – Refugio por mal tiempo (Pasadena)",
+   "De diciembre a fin de abril, solo noches activadas por el clima: fila 18:30, apertura 19:30, cierre 7:30 del día siguiente",
+   "Adultos sin hogar; puede llegar y hacer fila",
+   "La entrada está detrás de la iglesia, del lado de Locust St; llame primero al 1-888-915-8111 para saber si abre esa noche"
+  ]
+ },
+ "bridge-to-home": {
+  "en": [
+   "Bridge to Home",
+   "Year-round shelter; meals and showers daily 11:00 AM–8:00 PM (showers by appointment)",
+   "Ages 18+",
+   "Call first to ask about bed arrangements; do not just go and wait for an overnight bed. Night phone: (661) 388-3002"
+  ],
+  "es": [
+   "Bridge to Home (Santa Clarita)",
+   "Refugio todo el año; comidas y duchas todos los días 11:00–20:00 (duchas con cita)",
+   "Mayores de 18 años",
+   "Llame primero para preguntar por las camas; no vaya directamente a esperar una cama para pasar la noche. Teléfono nocturno: (661) 388-3002"
+  ]
+ },
+ "bell-shelter": {
+  "en": [
+   "The Salvation Army Bell Shelter",
+   "Office Mon–Fri 8:00 AM–5:00 PM, intake by appointment",
+   "Adults (mostly men)",
+   "Appointment / referral required — you cannot just show up to stay; call Mon–Fri at 9:00 AM to ask about beds"
+  ],
+  "es": [
+   "Refugio Bell del Ejército de Salvación",
+   "Oficina lun–vie 8:00–17:00, ingreso con cita",
+   "Adultos (principalmente hombres)",
+   "Se requiere cita / derivación: no puede llegar directamente a quedarse; llame de lunes a viernes a las 9:00 para preguntar por camas"
+  ]
+ },
+ "hope-gardens": {
+  "en": [
+   "Union Rescue Mission – Hope Gardens",
+   "Phone applications Mon–Fri 8:00 AM–5:00 PM",
+   "Single women, mothers with children, senior women",
+   "Long-term recovery / transitional program — apply by phone first; you cannot just show up to stay"
+  ],
+  "es": [
+   "Union Rescue Mission – Hope Gardens (Sylmar)",
+   "Solicitudes por teléfono lun–vie 8:00–17:00",
+   "Mujeres solteras, madres con hijos, mujeres mayores",
+   "Programa de recuperación / transición a largo plazo: solicite primero por teléfono; no puede llegar directamente a quedarse"
+  ]
+ },
+ "lgbt-youth-center": {
+  "en": [
+   "Los Angeles LGBT Center – Youth Center",
+   "Mon–Fri 8:00 AM–7:00 PM, weekends 8:00 AM–2:00 PM",
+   "LGBTQ+ youth: daytime ages 16–24, housing ages 18–24",
+   "You can walk into the Youth Center to ask about beds (crisis + transitional housing)"
+  ],
+  "es": [
+   "Centro LGBT de Los Ángeles – Centro juvenil",
+   "Lun–vie 8:00–19:00, fines de semana 8:00–14:00",
+   "Jóvenes LGBTQ+: centro diurno 16–24 años, vivienda 18–24 años",
+   "Puede llegar directamente al centro juvenil para preguntar por camas (vivienda de crisis + transicional)"
+  ]
+ },
+ "my-friends-place": {
+  "en": [
+   "My Friend's Place",
+   "Mon, Tue, Thu, Fri 9:30 AM–2:30 PM; Wed 9:30 AM–12:00 PM",
+   "Youth ages 12–24",
+   "Daytime center, not overnight: meals, showers, laundry, ID help, housing referrals; walk-ins welcome"
+  ],
+  "es": [
+   "My Friend's Place – Centro diurno para jóvenes",
+   "Lun, mar, jue, vie 9:30–14:30; mié 9:30–12:00",
+   "Jóvenes de 12 a 24 años",
+   "Centro diurno, no para pasar la noche: comidas, duchas, lavandería, ayuda con documentos, derivaciones de vivienda; puede llegar directamente"
+  ]
+ },
+ "aviva-youth": {
+  "en": [
+   "Aviva – Lifting Youth Up Drop-In Center",
+   "Open evenings, seven days a week (call first to confirm exact hours)",
+   "Youth ages 16–25 experiencing homelessness or housing instability",
+   "Walk-ins welcome; call before going to confirm hours"
+  ],
+  "es": [
+   "Aviva – Centro diurno para jóvenes",
+   "Abierto por las tardes/noches, los siete días de la semana (llame primero para confirmar el horario exacto)",
+   "Jóvenes de 16 a 25 años sin hogar o con vivienda inestable",
+   "Puede llegar directamente; llame antes de ir para confirmar el horario"
+  ]
+ },
+ "harbor-interfaith": {
+  "en": [
+   "Harbor Interfaith Services – Family Resource Center",
+   "Mon–Fri 9:00 AM–5:00 PM",
+   "South Bay individuals, youth, and families",
+   "Resource center: walk in, no appointment needed, and you can come even without ID; food, clothing, housing referrals; family shelter through coordinated-entry registration"
+  ],
+  "es": [
+   "Harbor Interfaith – Centro de recursos familiares (San Pedro)",
+   "Lun–vie 9:00–17:00",
+   "Personas, jóvenes y familias de South Bay",
+   "Centro de recursos: puede llegar directamente sin cita, e incluso sin identificación; comida, ropa, derivaciones de vivienda; refugio familiar mediante registro de entrada coordinada"
+  ]
+ },
+ "jenesse-center": {
+  "en": [
+   "Jenesse Center",
+   "24-hour hotline; office Mon–Fri 8:30am–5:00pm",
+   "Survivors of domestic / sexual violence and their children",
+   "Shelter address is confidential — you must call the 24-hour hotline (800) 479-7328 first; do not go directly to the shelter. The point on the map is the office"
+  ],
+  "es": [
+   "Centro Jenesse",
+   "Línea de ayuda 24 horas; oficina lun–vie 8:30–17:00",
+   "Sobrevivientes de violencia doméstica / sexual y sus hijos",
+   "La dirección del refugio es confidencial: debe llamar primero a la línea 24 horas (800) 479-7328; no vaya directamente al refugio. El punto en el mapa es la oficina"
+  ]
+ },
+ "1736-crisis": {
+  "en": [
+   "1736 Family Crisis Center",
+   "24-hour hotline (Spanish available); office Mon–Fri 8:00am–6:00pm",
+   "Domestic violence survivors age 18+ and their children",
+   "Shelter location is confidential — you must call the hotline first; also (310) 370-5902 and (562) 388-7652"
+  ],
+  "es": [
+   "Centro de Crisis Familiar 1736",
+   "Línea de ayuda 24 horas (en español); oficina lun–vie 8:00–18:00",
+   "Sobrevivientes de violencia doméstica de 18 años o más y sus hijos",
+   "La ubicación del refugio es confidencial: debe llamar primero a la línea de ayuda; también (310) 370-5902 y (562) 388-7652"
+  ]
+ },
+ "testimonial-love": {
+  "en": [
+   "Testimonial Community Love Center",
+   "Office Mon–Fri 8:00am–4:00pm",
+   "Families (female heads of household), single men and women",
+   "Transitional housing is mainly by referral match — call first to ask about beds and intake"
+  ],
+  "es": [
+   "Centro de Amor Comunitario Testimonial",
+   "Oficina lun–vie 8:00–16:00",
+   "Familias (madres jefas de hogar), hombres y mujeres solteros",
+   "La vivienda de transición es principalmente por derivación: llame primero para preguntar por camas y admisión"
+  ]
+ },
+ "valley-oasis": {
+  "en": [
+   "Valley Oasis – Homeless & Housing Services",
+   "Mon–Fri 8:00am–5:00pm; family walk-ins 8:00–10:00am and 1:00–3:00pm",
+   "Antelope Valley families (with minor children or pregnant)",
+   "Family access center; for emergency domestic-violence shelter call the 24-hour hotline (661) 945-6736"
+  ],
+  "es": [
+   "Valley Oasis – Servicios para personas sin hogar y vivienda",
+   "Lun–vie 8:00–17:00; familias sin cita 8:00–10:00 y 13:00–15:00",
+   "Familias del Valle del Antílope (con hijos menores o embarazadas)",
+   "Centro de acceso familiar; para refugio de emergencia por violencia doméstica llame a la línea 24 horas (661) 945-6736"
+  ]
+ },
+ "voa-pomona": {
+  "en": [
+   "Volunteers of America – Hope for Home Pomona",
+   "Intake Mon–Fri 8:30am–4:00pm; winter beds Dec–Mar",
+   "Single adults age 18+",
+   "Mainly by referral — call first to ask about beds"
+  ],
+  "es": [
+   "Volunteers of America – Hope for Home Pomona",
+   "Admisión lun–vie 8:30–16:00; camas de invierno dic–mar",
+   "Personas solteras de 18 años o más",
+   "Principalmente por derivación: llame primero para preguntar por camas"
+  ]
+ },
+ "haven-hills": {
+  "en": [
+   "Haven Hills",
+   "24/7 crisis line (English/Spanish)",
+   "Domestic violence survivors and children under 18",
+   "Shelter is confidential — you must call the crisis line (818) 887-6589 first. The point on the map is the office"
+  ],
+  "es": [
+   "Haven Hills",
+   "Línea de crisis 24/7 (inglés/español)",
+   "Sobrevivientes de violencia doméstica y niños menores de 18 años",
+   "El refugio es confidencial: debe llamar primero a la línea de crisis (818) 887-6589. El punto en el mapa es la oficina"
+  ]
+ },
+ "elawc": {
+  "en": [
+   "East Los Angeles Women's Center (ELAWC)",
+   "24/7 bilingual crisis hotline; office Mon–Fri 9:00am–5:00pm",
+   "Survivors of sexual violence / domestic violence / human trafficking",
+   "Emergency shelter is confidential — call the hotline (800) 585-6231 first. The point on the map is the main office"
+  ],
+  "es": [
+   "Centro de Mujeres del Este de Los Ángeles (ELAWC)",
+   "Línea de crisis bilingüe 24/7; oficina lun–vie 9:00–17:00",
+   "Sobrevivientes de violencia sexual / violencia doméstica / trata de personas",
+   "El refugio de emergencia es confidencial: llame primero a la línea (800) 585-6231. El punto en el mapa es la oficina principal"
+  ]
+ },
+ "jovenes": {
+  "en": [
+   "Jovenes, Inc.",
+   "Mon–Fri 9:00am–4:00pm",
+   "Youth ages 18–24",
+   "Crisis housing is mainly for men; call to ask about women's housing. Call for intake first"
+  ],
+  "es": [
+   "Jovenes, Inc.",
+   "Lun–vie 9:00–16:00",
+   "Jóvenes de 18 a 24 años",
+   "La vivienda de crisis es principalmente para hombres; llame para preguntar por vivienda para mujeres. Llame primero para la admisión"
+  ]
+ },
+ "family-promise-sgv": {
+  "en": [
+   "Family Promise of San Gabriel Valley",
+   "Mon–Fri 8:00am–4:00pm",
+   "Families with children under 18",
+   "Temporary motel placement + rent assistance; online application required — call first"
+  ],
+  "es": [
+   "Family Promise del Valle de San Gabriel",
+   "Lun–vie 8:00–16:00",
+   "Familias con hijos menores de 18 años",
+   "Alojamiento temporal en motel + ayuda con la renta; se requiere solicitud en línea: llame primero"
+  ]
+ },
+ "sa-westwood": {
+  "en": [
+   "The Salvation Army Westwood Transitional Village",
+   "Intake Mon–Fri 8:00am–5:00pm",
+   "Pregnant people, families with children, veteran families",
+   "Referral required — you cannot just go and stay; access through St. Joseph Center"
+  ],
+  "es": [
+   "Aldea de Transición Westwood del Ejército de Salvación",
+   "Admisión lun–vie 8:00–17:00",
+   "Personas embarazadas, familias con hijos, familias de veteranos",
+   "Se requiere derivación: no puede ir directamente a quedarse; el acceso es a través de St. Joseph Center"
+  ]
+ },
+ "door-of-hope": {
+  "en": [
+   "Door of Hope Pasadena",
+   "Mon–Fri 8:00am–5:00pm",
+   "Single-parent / two-parent families",
+   "Online form + appointment required — call first"
+  ],
+  "es": [
+   "Door of Hope Pasadena",
+   "Lun–vie 8:00–17:00",
+   "Familias monoparentales / biparentales",
+   "Se requiere formulario en línea + cita: llame primero"
+  ]
+ },
+ "mend-pacoima": {
+  "en": [
+   "MEND – Meet Each Need with Dignity",
+   "Tue, Wed, Fri 9:00am–12:00pm; 1st Saturday of each month 9:00am–12:00pm",
+   "Anyone in need",
+   "Walk-up pickup; bring photo ID if you have one; once per week per household"
+  ],
+  "es": [
+   "MEND – Satisfacer cada necesidad con dignidad",
+   "Mar, mié, vie 9:00–12:00; primer sábado de cada mes 9:00–12:00",
+   "Cualquier persona que lo necesite",
+   "Recogida a pie; traiga identificación con foto si tiene; una vez por semana por hogar"
+  ]
+ },
+ "nhifp": {
+  "en": [
+   "North Hollywood Interfaith Food Pantry",
+   "Mon and Fri 7:30–11:00am",
+   "Anyone who needs food, no ID required",
+   "Drive-through distribution; walk-up pickup is fine if you have no car"
+  ],
+  "es": [
+   "Despensa Interreligiosa de North Hollywood",
+   "Lun y vie 7:30–11:00",
+   "Cualquier persona que necesite alimentos, sin identificación",
+   "Distribución desde el auto; si no tiene auto puede recoger a pie"
+  ]
+ },
+ "sova-valley": {
+  "en": [
+   "SOVA Valley Food Pantry",
+   "Mon–Wed 10:00am–2:30pm, Sun 9:00am–12:00pm",
+   "Community residents / families",
+   "Bring a physical photo ID for full service; USDA food only requires no ID and you should not be turned away for having no documents"
+  ],
+  "es": [
+   "Despensa de Alimentos SOVA Valley",
+   "Lun–mié 10:00–14:30, dom 9:00–12:00",
+   "Residentes / familias de la comunidad",
+   "Traiga identificación física con foto para el servicio completo; solo alimentos USDA no requiere identificación y no deberían rechazarle por no tener documentos"
+  ]
+ },
+ "friends-pantry": {
+  "en": [
+   "Friends In Deed – The Food Pantry",
+   "Tue–Wed 10:00am–3:00pm, Thu 10:00am–1:00pm",
+   "Low-income families in greater Pasadena/Altadena",
+   "Once per week; you will not be turned away even without documents"
+  ],
+  "es": [
+   "Friends In Deed – La Despensa",
+   "Mar–mié 10:00–15:00, jue 10:00–13:00",
+   "Familias de bajos ingresos del área de Pasadena/Altadena",
+   "Una vez por semana; no le rechazarán aunque no tenga documentos"
+  ]
+ },
+ "st-vincent-adams": {
+  "en": [
+   "St. Vincent de Paul Church Food Pantry",
+   "Every Fri 8:30–10:00am",
+   "Anyone, no documents of any kind required",
+   "Food bags handed out at the back of the church parking lot"
+  ],
+  "es": [
+   "Despensa de la Iglesia San Vicente de Paúl",
+   "Cada vie 8:30–10:00",
+   "Cualquier persona, sin ningún documento",
+   "Bolsas de alimentos en la parte trasera del estacionamiento de la iglesia"
+  ]
+ },
+ "sa-inglewood": {
+  "en": [
+   "The Salvation Army Inglewood Citadel Corps",
+   "Bag lunches Mon–Fri 11:00 AM–12:00 PM; food boxes Tue & Wed 1:00–3:00 PM",
+   "Bag lunches for anyone in need",
+   "Food boxes once a month per household, limited to residents of Inglewood and nearby ZIP codes"
+  ],
+  "es": [
+   "Ejército de Salvación Inglewood Citadel Corps",
+   "Almuerzos en bolsa lun–vie 11:00–12:00; cajas de alimentos mar y mié 13:00–15:00",
+   "Almuerzos en bolsa para cualquier persona necesitada",
+   "Cajas de alimentos una vez al mes por hogar, solo para residentes de Inglewood y códigos ZIP cercanos"
+  ]
+ },
+ "sa-compton": {
+  "en": [
+   "The Salvation Army Compton Corps",
+   "Food bank Wed 10:00 AM–12:00 PM and 1:00–4:00 PM; hot takeout meal Mon (call to confirm time)",
+   "Families in need; hot meal open to anyone",
+   "Call before going to confirm times"
+  ],
+  "es": [
+   "Ejército de Salvación Compton Corps",
+   "Banco de alimentos mié 10:00–12:00 y 13:00–16:00; comida caliente para llevar los lunes (llame para confirmar la hora)",
+   "Familias necesitadas; comida caliente para cualquier persona",
+   "Llame antes de ir para confirmar los horarios"
+  ]
+ },
+ "watts360": {
+  "en": [
+   "Watts 360 Foundation – Food Distribution",
+   "Every Tue 9:00 AM–12:00 PM",
+   "Residents of Watts and nearby areas",
+   "Nickerson Gardens gym; may reschedule on holidays — check the website calendar"
+  ],
+  "es": [
+   "Fundación Watts 360 – Distribución de alimentos",
+   "Cada martes 9:00–12:00",
+   "Residentes de Watts y zonas cercanas",
+   "Gimnasio de Nickerson Gardens; puede cambiar en días festivos, consulte el calendario del sitio web"
+  ]
+ },
+ "proyecto-pastoral": {
+  "en": [
+   "Proyecto Pastoral Food Distribution",
+   "Starts Tue 12:00 PM, Wed 11:00 AM, Thu 12:00 PM, Fri 11:00 AM",
+   "Anyone, first come first served",
+   "One box of fresh produce per adult; call before going to confirm that day's time"
+  ],
+  "es": [
+   "Distribución de alimentos de Proyecto Pastoral",
+   "Comienza mar 12:00, mié 11:00, jue 12:00, vie 11:00",
+   "Cualquier persona, por orden de llegada",
+   "Una caja de frutas y verduras frescas por adulto; llame antes de ir para confirmar la hora del día"
+  ]
+ },
+ "immanuel-pantry": {
+  "en": [
+   "Immanuel Presbyterian Church Food Pantry",
+   "Wed & Fri 9:00 AM–12:00 PM",
+   "Anyone, no eligibility or ID requirements",
+   "Ready-to-eat meals for unhoused neighbors during the same hours"
+  ],
+  "es": [
+   "Despensa de alimentos de la Iglesia Presbiteriana Immanuel",
+   "Mié y vie 9:00–12:00",
+   "Cualquier persona, sin requisitos de elegibilidad ni identificación",
+   "Comidas listas para comer para vecinos sin hogar en el mismo horario"
+  ]
+ },
+ "sa-central-meals": {
+  "en": [
+   "The Salvation Army Los Angeles Central Corps",
+   "Mon–Thu 9:30–10:30 AM",
+   "Anyone",
+   "Takeout meals; call before going to confirm"
+  ],
+  "es": [
+   "Ejército de Salvación Los Angeles Central Corps",
+   "Lun–jue 9:30–10:30",
+   "Cualquier persona",
+   "Comidas para llevar; llame antes de ir para confirmar"
+  ]
+ },
+ "sa-torrance-food": {
+  "en": [
+   "The Salvation Army Torrance – Stillman Sawyer Center",
+   "Mon, Wed & Fri 9:00 AM–4:00 PM",
+   "Residents of Torrance, Harbor City, Carson and nearby areas",
+   "Bring ID; food box once a month, perishable food once a week"
+  ],
+  "es": [
+   "Ejército de Salvación Torrance – Centro Stillman Sawyer",
+   "Lun, mié y vie 9:00–16:00",
+   "Residentes de Torrance, Harbor City, Carson y zonas cercanas",
+   "Traiga identificación; caja de alimentos una vez al mes, alimentos perecederos una vez por semana"
+  ]
+ },
+ "beacon-light": {
+  "en": [
+   "Beacon Light Mission",
+   "Three meals daily; day room 1:00–6:45 PM; bed sign-up Mon–Fri 10:00 AM–1:00 PM",
+   "Unhoused adult men and women",
+   "Residents must attend the 6:45 PM chapel service each night; showers sign up Mon & Thu 8:30 AM"
+  ],
+  "es": [
+   "Misión Beacon Light",
+   "Tres comidas diarias; sala de día 13:00–18:45; registro de camas lun–vie 10:00–13:00",
+   "Hombres y mujeres adultos sin hogar",
+   "Los residentes deben asistir al servicio religioso de las 18:45 cada noche; duchas con registro lun y jue 8:30"
+  ]
+ },
+ "shower-cypress-park": {
+  "en": [
+   "The Shower of Hope – Cypress Park",
+   "Every Fri 7:30–11:30 AM",
+   "People who are unhoused or unstably housed",
+   "Home Depot parking lot; free showers and hygiene supplies, just show up"
+  ],
+  "es": [
+   "The Shower of Hope – Cypress Park",
+   "Cada viernes 7:30–11:30",
+   "Personas sin hogar o con vivienda inestable",
+   "Estacionamiento de Home Depot; duchas gratis y artículos de higiene, solo preséntese"
+  ]
+ },
+ "shower-highland-park": {
+  "en": [
+   "The Shower of Hope – All Saints Highland Park",
+   "Every Sat 8:30 AM–12:00 PM",
+   "People who are unhoused or unstably housed",
+   "Meals and clothing available; free, just show up"
+  ],
+  "es": [
+   "The Shower of Hope – All Saints Highland Park",
+   "Cada sábado 8:30–12:00",
+   "Personas sin hogar o con vivienda inestable",
+   "Hay comidas y ropa; gratis, solo preséntese"
+  ]
+ },
+ "shower-st-matthew": {
+  "en": [
+   "The Shower of Hope – St. Matthew's North Hollywood",
+   "Every Wed & Fri 7:30 AM–1:30 PM",
+   "People who are unhoused or unstably housed",
+   "Free showers and hygiene supplies, just show up"
+  ],
+  "es": [
+   "The Shower of Hope – St. Matthew, North Hollywood",
+   "Cada mié y vie 7:30–13:30",
+   "Personas sin hogar o con vivienda inestable",
+   "Duchas gratis y artículos de higiene, solo preséntese"
+  ]
+ },
+ "shower-venice-rose": {
+  "en": [
+   "The Shower of Hope – Venice 1st & Rose",
+   "Every Thu 8:00 AM–2:00 PM",
+   "People who are unhoused or unstably housed",
+   "Free showers and hygiene supplies, just show up"
+  ],
+  "es": [
+   "The Shower of Hope – Venice 1st & Rose",
+   "Cada jueves 8:00–14:00",
+   "Personas sin hogar o con vivienda inestable",
+   "Duchas gratis y artículos de higiene, solo preséntese"
+  ]
+ },
+ "laundry-truck-alpine": {
+  "en": [
+   "The Laundry Truck LA – Alpine Recreation Center",
+   "Drop-off every Wed & Thu 9:00–11:00 AM",
+   "People without housing, low-income families, and seniors",
+   "Free full-service laundry, up to 2 baskets per person, first come first served"
+  ],
+  "es": [
+   "The Laundry Truck LA – Centro Recreativo Alpine",
+   "Entrega cada mié y jue 9:00–11:00",
+   "Personas sin vivienda, familias de bajos ingresos y adultos mayores",
+   "Lavandería gratis con servicio completo, hasta 2 canastas por persona, por orden de llegada"
+  ]
+ },
+ "saban-clinic": {
+  "en": [
+   "Saban Community Clinic – Hollywood",
+   "Medical care Mon–Thu 7:30 AM–8:30 PM, Fri 7:30 AM–5:00 PM; free showers Tue–Fri 7:30 AM–12:00 PM",
+   "Adults and teens, including people who are unhoused",
+   "Appointments recommended for medical care; showers are walk-in"
+  ],
+  "es": [
+   "Clínica Comunitaria Saban – Hollywood",
+   "Atención médica lun–jue 7:30–20:30, vie 7:30–17:00; duchas gratis mar–vie 7:30–12:00",
+   "Adultos y adolescentes, incluidas personas sin hogar",
+   "Se recomienda cita para atención médica; las duchas son sin cita"
+  ]
+ },
+ "venice-family-clinic": {
+  "en": [
+   "Venice Family Clinic – Rose Avenue",
+   "Mon–Thu 8:00 AM–8:00 PM, Fri 8:00 AM–5:00 PM",
+   "Low-income and uninsured people welcome, regardless of immigration status",
+   "Unhoused patients can walk in Mon–Fri from 8:00 AM, first come first served"
+  ],
+  "es": [
+   "Clínica Familiar de Venice – Rose Avenue",
+   "Lun–jue 8:00–20:00, vie 8:00–17:00",
+   "Personas de bajos ingresos o sin seguro, sin importar su estatus migratorio",
+   "Pacientes sin hogar pueden presentarse sin cita lun–vie desde las 8:00, por orden de llegada"
+  ]
+ },
+ "joshua-house": {
+  "en": [
+   "LA Christian Health Centers – Joshua House",
+   "Mon–Wed 7:00 AM–4:00 PM, Thu & Fri 7:00 AM–9:00 PM, Sun 8:00 AM–4:30 PM",
+   "People who are unhoused or vulnerable, regardless of income or insurance",
+   "Medical, dental and mental health care; calling first is recommended"
+  ],
+  "es": [
+   "LA Christian Health Centers – Joshua House",
+   "Lun–mié 7:00–16:00, jue y vie 7:00–21:00, dom 8:00–16:30",
+   "Personas sin hogar o vulnerables, sin importar ingresos o seguro",
+   "Atención médica, dental y de salud mental; se recomienda llamar primero"
+  ]
+ },
+ "parking-echo-park-women": {
+  "en": [
+   "Safe Parking – Echo Park Women's Program (area)",
+   "Open at night (exact lot given after sign-up)",
+   "Unaccompanied women and women-headed families, including LGBTQ+ participants",
+   "Women-only program; sign up first — the exact lot is given after registration, do not drive there looking for it"
+  ],
+  "es": [
+   "Estacionamiento seguro – Programa para mujeres de Echo Park (zona)",
+   "Abierto por la noche (el estacionamiento exacto se indica tras registrarse)",
+   "Mujeres sin acompañante y familias encabezadas por mujeres, incluidas participantes LGBTQ+",
+   "Programa solo para mujeres; regístrese primero: el estacionamiento exacto se indica tras el registro, no vaya a buscarlo en coche"
+  ]
+ },
+ "parking-culver-city": {
+  "en": [
+   "Safe Parking – Culver City (area)",
+   "Open at night (exact lot given after sign-up)",
+   "Adults, families and youth",
+   "No RVs; sign up first — the exact lot is given after registration"
+  ],
+  "es": [
+   "Estacionamiento seguro – Culver City (zona)",
+   "Abierto por la noche (el estacionamiento exacto se indica tras registrarse)",
+   "Adultos, familias y jóvenes",
+   "No se aceptan RV; regístrese primero: el estacionamiento exacto se indica tras el registro"
+  ]
+ },
+ "parking-va-veterans": {
+  "en": [
+   "Safe Parking – West LA VA Veterans Program (area)",
+   "Open at night (exact location given after sign-up)",
+   "Veterans only; DD-214 or VA card required",
+   "RVs accepted; sign up first — the exact location is given after registration"
+  ],
+  "es": [
+   "Estacionamiento seguro – Programa para veteranos del VA del oeste de LA (zona)",
+   "Abierto por la noche (la ubicación exacta se indica tras registrarse)",
+   "Solo veteranos; se requiere DD-214 o tarjeta del VA",
+   "Se aceptan RV; regístrese primero: la ubicación exacta se indica tras el registro"
+  ]
+ }
+});
+delete window.PLACE_I18N["parking-hollywood"];
