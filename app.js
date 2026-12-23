@@ -60,6 +60,20 @@
   const catColor = Object.fromEntries(CATS.map(([k, , c]) => [k, c]));
   const catLabel = k => ui().cats[k].replace(/^\S+\s/, "");
   let activeCat = "all", query = "", openNowOnly = false, selectedId = null, myPos = null;
+  const CITIES = {
+    la: { center: [-118.26, 34.05], zoom: 10.2, tz: "America/Los_Angeles",
+      zh:{title:"LA 街友信息站",subtitle:"免费餐 · 领食物 · 住宿 · 洗澡 · 安全停车 — 洛杉矶",hot:[["📞 211 找床位/食物","tel:211"],["庇护热线 1-800-548-6047","tel:18005486047"],["紧急 911","tel:911"]],tzLabel:" · 按洛杉矶当地时间判断",panel211:"<b>找今晚的床位：打 211</b>（24 小时，可安排就近转介）。紧急情况打 911。"},
+      en:{title:"LA Street Help Map",subtitle:"Free meals · Food · Shelter · Showers · Safe parking — Los Angeles",hot:[["📞 Call 211 for beds/food","tel:211"],["Shelter hotline 1-800-548-6047","tel:18005486047"],["Emergency 911","tel:911"]],tzLabel:" · Los Angeles local time",panel211:"<b>Need a bed tonight? Call 211</b> (24 hours, referrals near you). Emergency: 911."},
+      es:{title:"Mapa de Ayuda LA",subtitle:"Comida gratis · Alimentos · Refugio · Duchas · Estacionamiento seguro — Los Ángeles",hot:[["📞 Llame al 211: camas/comida","tel:211"],["Línea de refugios 1-800-548-6047","tel:18005486047"],["Emergencia 911","tel:911"]],tzLabel:" · hora local de Los Ángeles",panel211:"<b>¿Necesita cama esta noche? Llame al 211</b> (24 horas). Emergencia: 911."} },
+    nyc: { center: [-73.95, 40.73], zoom: 10.6, tz: "America/New_York",
+      zh:{title:"纽约街友信息站",subtitle:"免费餐 · 领食物 · 住宿接入 · 24小时日间中心 · 洗澡 — 纽约",hot:[["📞 311 找庇护/外展队","tel:311"],["家暴热线 1-800-621-4673","tel:18006214673"],["紧急 911","tel:911"]],tzLabel:" · 按纽约当地时间判断",panel211:"<b>今晚没地方睡？打 311</b>（24 小时，叫外展队/问接入点）。极寒 Code Blue（≤0°C）时任何庇护所和日间中心免接入直接进。家暴打 1-800-621-4673，紧急打 911。"},
+      en:{title:"NYC Street Help Map",subtitle:"Free meals · Food · Shelter intake · 24-hour drop-in centers · Showers — New York City",hot:[["📞 Call 311 for shelter/outreach","tel:311"],["DV hotline 1-800-621-4673","tel:18006214673"],["Emergency 911","tel:911"]],tzLabel:" · New York local time",panel211:"<b>Need a bed tonight? Call 311</b> (24 hours, outreach & intake directions). During Code Blue (≤32°F) any shelter or drop-in center takes you in without intake. DV: 1-800-621-4673. Emergency: 911."},
+      es:{title:"Mapa de Ayuda NYC",subtitle:"Comida gratis · Alimentos · Ingreso a refugios · Centros 24 horas · Duchas — Nueva York",hot:[["📞 Llame al 311: refugio/equipo de calle","tel:311"],["Violencia doméstica 1-800-621-4673","tel:18006214673"],["Emergencia 911","tel:911"]],tzLabel:" · hora local de Nueva York",panel211:"<b>¿Necesita cama esta noche? Llame al 311</b> (24 horas). En Code Blue (≤0 °C) cualquier refugio o centro diurno lo recibe sin ingreso previo. Violencia doméstica: 1-800-621-4673. Emergencia: 911."} }
+  };
+  let city = localStorage.getItem("city") || "la";
+  if (!CITIES[city]) city = "la";
+  const cityPlaces = () => places.filter(p => (p.city || "la") === city);
+  const cityUi = () => CITIES[city][lang];
 
   const $ = id => document.getElementById(id);
   const filtersEl = $("filters"), listEl = $("list"), panel = $("panel"), stats = $("stats");
@@ -67,7 +81,7 @@
   const map = new maplibregl.Map({
     container: "map",
     style: "https://tiles.openfreemap.org/styles/liberty",
-    center: [-118.26, 34.05], zoom: 10.2, minZoom: 8,
+    center: CITIES[city].center, zoom: CITIES[city].zoom, minZoom: 8,
     attributionControl: { compact: true }
   });
   map.addControl(new maplibregl.NavigationControl(), "bottom-right");
@@ -79,9 +93,12 @@
 
   function esc(s) { return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
 
-  function isOpenNow(p, now = new Date()) {
+  function isOpenNow(p) {
     if (!p.hours || !p.hours.length) return null;
-    const day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: CITIES[(p.city || "la")].tz, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const get = k => parts.find(x => x.type === k).value;
+    const day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
+    const mins = Number(get("hour")) * 60 + Number(get("minute"));
     return p.hours.some(([days, a, b]) => {
       const [ah, am] = a.split(":").map(Number), [bh, bm] = b.split(":").map(Number);
       return days.includes(day) && mins >= ah * 60 + am && mins <= bh * 60 + bm;
@@ -94,7 +111,7 @@
   }
   function visible() {
     const q = query.trim().toLowerCase();
-    let items = places.filter(p =>
+    let items = cityPlaces().filter(p =>
       (activeCat === "all" || p.cat.includes(activeCat)) &&
       (!q || (p.name + " " + p.en + " " + p.addr).toLowerCase().includes(q)) &&
       (!openNowOnly || isOpenNow(p) === true)
@@ -106,7 +123,7 @@
   // 点位用 GeoJSON 图层渲染（与底图同一投影），不再用 HTML 标记，避免错位漂移
   let layersReady = false;
   function pointsData() {
-    return { type: "FeatureCollection", features: places.map(p => ({
+    return { type: "FeatureCollection", features: cityPlaces().map(p => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: [p.lng, p.lat] },
       properties: { id: p.id, color: catColor[p.cat[0]], name: placeText(p).name }
@@ -194,7 +211,7 @@
   }
   function renderList() {
     const items = visible();
-    stats.textContent = ui().stats(items.length) + (myPos ? ui().byDist : "") + ui().laTime;
+    stats.textContent = ui().stats(items.length) + (myPos ? ui().byDist : "") + cityUi().tzLabel;
     listEl.innerHTML = items.length ? items.map(p =>
       '<button type="button" class="card' + (p.id === selectedId ? " active" : "") + '" data-id="' + p.id + '">' +
       "<strong>" + esc(placeText(p).name) + "</strong>" + badges(p) + openTag(p) +
@@ -203,6 +220,10 @@
     listEl.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => select(c.dataset.id, true)));
     if (layersReady && map.getLayer("places-circle")) {
       map.setFilter("places-circle", ["in", ["get", "id"], ["literal", items.map(p => p.id)]]);
+      places.filter(p => p.radius).forEach(p => {
+        const vis = items.some(x => x.id === p.id) ? "visible" : "none";
+        ["area-" + p.id + "-fill", "area-" + p.id + "-line"].forEach(id => { if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", vis); });
+      });
     }
   }
   function renderPanel(p) {
@@ -250,10 +271,12 @@
 
   function applyLang() {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
-    document.querySelector("header h1").textContent = ui().title;
-    document.querySelector("header p").textContent = ui().subtitle;
+    document.querySelector("header h1").textContent = cityUi().title;
+    document.querySelector("header p").textContent = cityUi().subtitle;
+    document.title = cityUi().title + " · Street Help Map";
     const links = document.querySelectorAll(".hotlines a");
-    links[0].textContent = ui().hot211; links[1].textContent = ui().hotShelter; links[2].textContent = ui().hot911;
+    cityUi().hot.forEach(([label, href], i) => { links[i].textContent = label; links[i].href = href; });
+    document.querySelectorAll(".city-switch button").forEach(b => b.classList.toggle("active", b.dataset.city === city));
     $("search").placeholder = ui().search;
     document.querySelector(".now-toggle").lastChild.textContent = " " + ui().openNow;
     $("nearMe").textContent = ui().nearMe;
@@ -269,6 +292,15 @@
   document.querySelectorAll(".lang-switch button").forEach(b =>
     b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("lang", lang); applyLang(); }));
 
+  document.querySelectorAll(".city-switch button").forEach(b =>
+    b.addEventListener("click", () => {
+      city = b.dataset.city; localStorage.setItem("city", city);
+      selectedId = null; activeCat = "all"; myPos = null;
+      map.flyTo({ center: CITIES[city].center, zoom: CITIES[city].zoom, duration: 900 });
+      refreshMapData(); applyLang(); renderPanel(null);
+    }));
+  const hashPlace = places.find(p => p.id === location.hash.replace("#", ""));
+  if (hashPlace) city = hashPlace.city || "la";
   addMarkers();
   applyLang();
   const initial = location.hash.replace("#", "");

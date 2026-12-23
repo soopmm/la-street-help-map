@@ -976,3 +976,692 @@ Object.assign(window.PLACE_I18N, {
  }
 });
 delete window.PLACE_I18N["parking-hollywood"];
+
+Object.assign(window.PLACE_I18N, {
+ "nyc-intake-men": {
+  "en": [
+   "Single Adult Intake Center – Men",
+   "Open 24 hours, year-round",
+   "Single men age 18 and over",
+   "Moved here from 30th Street in August 2026 — do not go to the old address. Immigration status does not matter; ID helps but is not required."
+  ],
+  "es": [
+   "Centro de admisión para hombres solteros",
+   "Abierto las 24 horas, todo el año",
+   "Hombres solteros mayores de 18 años",
+   "Se trasladó aquí desde 30th Street en agosto de 2026: no vaya a la dirección antigua. El estatus migratorio no importa; una identificación ayuda, pero no es obligatoria."
+  ]
+ },
+ "nyc-franklin-women": {
+  "en": [
+   "Franklin Shelter – Women",
+   "Open 24 hours, year-round",
+   "Single women age 18 and over",
+   "One of two intake points for women; apply in person. Immigration status does not matter."
+  ],
+  "es": [
+   "Refugio Franklin – Mujeres",
+   "Abierto las 24 horas, todo el año",
+   "Mujeres solteras mayores de 18 años",
+   "Uno de los dos puntos de admisión para mujeres; solicite en persona. El estatus migratorio no importa."
+  ]
+ },
+ "nyc-help-women": {
+  "en": [
+   "HELP Women's Center",
+   "Open 24 hours, year-round",
+   "Single women age 18 and over",
+   "Fully accessible facility — people with mobility difficulties should come here first. The old address, 116 Williams Ave, is no longer used."
+  ],
+  "es": [
+   "Centro HELP para Mujeres",
+   "Abierto las 24 horas, todo el año",
+   "Mujeres solteras mayores de 18 años",
+   "Instalación totalmente accesible: las personas con movilidad reducida deben venir aquí primero. La dirección antigua, 116 Williams Ave, ya no se usa."
+  ]
+ },
+ "nyc-afic": {
+  "en": [
+   "Adult Family Intake Center (AFIC)",
+   "Open 24 hours, year-round",
+   "Adult families (no children under 21, e.g. couples)",
+   "Moved here from 30th Street in August 2026; apply in person."
+  ],
+  "es": [
+   "Centro de admisión para familias adultas (AFIC)",
+   "Abierto las 24 horas, todo el año",
+   "Familias adultas (sin hijos menores de 21 años, por ejemplo parejas)",
+   "Se trasladó aquí desde 30th Street en agosto de 2026; solicite en persona."
+  ]
+ },
+ "nyc-path": {
+  "en": [
+   "PATH – Family Intake",
+   "Open 24 hours, year-round",
+   "Families with children under 21 and pregnant people",
+   "The only family shelter intake point in the city; all adult members must be present. Bring ID and children's documents if you have them, but you can come without them."
+  ],
+  "es": [
+   "PATH – Admisión para familias",
+   "Abierto las 24 horas, todo el año",
+   "Familias con hijos menores de 21 años y personas embarazadas",
+   "El único punto de admisión a refugios familiares de la ciudad; todos los miembros adultos deben presentarse. Traiga identificación y documentos de los niños si los tiene, pero puede venir sin ellos."
+  ]
+ },
+ "nyc-borden-veterans": {
+  "en": [
+   "Borden Avenue Veterans Residence",
+   "24 hours (residential facility)",
+   "Veterans",
+   "Referral only — you cannot just show up to stay: first get assessed at a single-adult intake center and ask for a referral, or call 1-877-424-3838."
+  ],
+  "es": [
+   "Residencia Borden Avenue para veteranos",
+   "24 horas (centro residencial)",
+   "Veteranos",
+   "Solo con derivación: no puede presentarse directamente para quedarse. Primero pase por la evaluación de un centro de admisión para adultos solteros y pida una derivación, o llame al 1-877-424-3838."
+  ]
+ },
+ "nyc-olivieri": {
+  "en": [
+   "Antonio Olivieri Drop-In Center",
+   "Open 24 hours, year-round",
+   "Homeless adults",
+   "Meals, showers, laundry, clothing, case management and shelter referrals; near Penn Station. Overnight stay is mostly in chairs."
+  ],
+  "es": [
+   "Centro diurno Antonio Olivieri",
+   "Abierto las 24 horas, todo el año",
+   "Adultos sin hogar",
+   "Comidas, duchas, lavandería, ropa, gestión de casos y derivaciones a refugios; cerca de Penn Station. Para pasar la noche, en general son sillas."
+  ]
+ },
+ "nyc-pauls-place": {
+  "en": [
+   "Paul's Place Drop-In Center",
+   "Open 24 hours, year-round",
+   "Homeless adults",
+   "Three meals, showers, laundry, lockers and rest chairs; Safe Haven beds upstairs require an outreach-team referral."
+  ],
+  "es": [
+   "Centro diurno Paul's Place",
+   "Abierto las 24 horas, todo el año",
+   "Adultos sin hogar",
+   "Tres comidas, duchas, lavandería, casilleros y sillas de descanso; las camas Safe Haven del piso superior requieren derivación de un equipo de alcance."
+  ]
+ },
+ "nyc-9th-ave": {
+  "en": [
+   "9th Avenue Drop-In Center",
+   "Open 24 hours, year-round",
+   "Homeless adults",
+   "Hot meals, showers, laundry, lockers and charging; no beds, but you can rest overnight."
+  ],
+  "es": [
+   "Centro diurno de la 9th Avenue",
+   "Abierto las 24 horas, todo el año",
+   "Adultos sin hogar",
+   "Comidas calientes, duchas, lavandería, casilleros y carga de dispositivos; no hay camas, pero puede descansar durante la noche."
+  ]
+ },
+ "nyc-gathering-place": {
+  "en": [
+   "The Gathering Place Drop-In Center (CAMBA)",
+   "Open 24 hours, year-round",
+   "Homeless adults",
+   "Three meals daily, showers, laundry, mail and phone access, housing referrals."
+  ],
+  "es": [
+   "Centro diurno The Gathering Place (CAMBA)",
+   "Abierto las 24 horas, todo el año",
+   "Adultos sin hogar",
+   "Tres comidas diarias, duchas, lavandería, correo y teléfono, derivaciones de vivienda."
+  ]
+ },
+ "nyc-qdic": {
+  "en": [
+   "QDIC – Queens Drop-In Center",
+   "Open 24 hours, year-round",
+   "Homeless adults",
+   "You can stay all night; meals and laundry available. No beds and no showers."
+  ],
+  "es": [
+   "QDIC – Centro diurno de Queens",
+   "Abierto las 24 horas, todo el año",
+   "Adultos sin hogar",
+   "Puede quedarse toda la noche; hay comidas y lavandería. No hay camas ni duchas."
+  ]
+ },
+ "nyc-union-hall": {
+  "en": [
+   "Union Hall Drop-In Center",
+   "Open 24 hours, year-round",
+   "Homeless adults",
+   "Walk right in, no intake assessment needed; call 311 to confirm before you go."
+  ],
+  "es": [
+   "Centro diurno Union Hall",
+   "Abierto las 24 horas, todo el año",
+   "Adultos sin hogar",
+   "Entre directamente, sin evaluación de admisión; llame al 311 para confirmar antes de ir."
+  ]
+ },
+ "nyc-living-room": {
+  "en": [
+   "The Living Room Drop-In Center (BronxWorks)",
+   "Open 24 hours, year-round",
+   "Homeless adults",
+   "Meals, showers, laundry and case management; Safe Haven beds accept outreach-team referrals only."
+  ],
+  "es": [
+   "Centro diurno The Living Room (BronxWorks)",
+   "Abierto las 24 horas, todo el año",
+   "Adultos sin hogar",
+   "Comidas, duchas, lavandería y gestión de casos; las camas Safe Haven solo aceptan derivaciones de equipos de alcance."
+  ]
+ },
+ "nyc-project-hospitality-dropin": {
+  "en": [
+   "Project Hospitality Drop-In Center",
+   "Open 24 hours, year-round",
+   "Homeless adults",
+   "Three meals, showers, laundry and referrals to overnight shelter; near the St. George ferry terminal. The old address, 25 Central Ave, is no longer used."
+  ],
+  "es": [
+   "Centro diurno Project Hospitality",
+   "Abierto las 24 horas, todo el año",
+   "Adultos sin hogar",
+   "Tres comidas, duchas, lavandería y derivaciones a refugio nocturno; cerca de la terminal del ferry de St. George. La dirección antigua, 25 Central Ave, ya no se usa."
+  ]
+ },
+ "nyc-covenant-house": {
+  "en": [
+   "Covenant House New York",
+   "Open 24 hours, year-round; walk-ins welcome",
+   "Homeless youth ages 16–24, including young families and pregnant youth",
+   "Free, open intake — no one is turned away; 24/7 hotline 1-800-621-4673."
+  ],
+  "es": [
+   "Covenant House Nueva York",
+   "Abierto las 24 horas, todo el año; puede presentarse directamente",
+   "Jóvenes sin hogar de 16 a 24 años, incluidas familias jóvenes y jóvenes embarazadas",
+   "Gratuito, admisión abierta: no se rechaza a nadie; línea de ayuda 24/7: 1-800-621-4673."
+  ]
+ },
+ "nyc-ali-forney": {
+  "en": [
+   "Ali Forney Center – Drop-In Center",
+   "New intakes Mon–Fri 8:00–20:00, weekends 10:00–18:00",
+   "LGBTQ+ homeless youth ages 16–24",
+   "Three meals, clothing, showers, laundry, medical and mental-health care; emergency housing arranged through intake. Closed Wednesdays 14:00–16:00."
+  ],
+  "es": [
+   "Centro Ali Forney – Centro diurno",
+   "Nuevas admisiones de lunes a viernes de 8:00 a 20:00, fines de semana de 10:00 a 18:00",
+   "Jóvenes LGBTQ+ sin hogar de 16 a 24 años",
+   "Tres comidas, ropa, duchas, lavandería, atención médica y de salud mental; vivienda de emergencia gestionada en la admisión. Cerrado los miércoles de 14:00 a 16:00."
+  ]
+ },
+ "nyc-the-door": {
+  "en": [
+   "The Door – Manhattan Youth Center",
+   "Mon–Sat 10:00–18:00",
+   "Youth ages 12–24, free and confidential",
+   "Showers, laundry, meals, medical and mental health care, legal help, housing referrals; no overnight beds"
+  ],
+  "es": [
+   "The Door – Centro Juvenil de Manhattan",
+   "Lun–sáb 10:00–18:00",
+   "Jóvenes de 12 a 24 años, gratis y confidencial",
+   "Duchas, lavandería, comidas, atención médica y de salud mental, ayuda legal, referencias de vivienda; sin camas para pasar la noche"
+  ]
+ },
+ "nyc-the-door-bronx": {
+  "en": [
+   "The Door – Bronx 24-Hour Drop-In Center",
+   "Open 24 hours, year-round",
+   "Homeless youth ages 16–24",
+   "Showers, laundry, meals, case management services"
+  ],
+  "es": [
+   "The Door – Centro Juvenil 24 Horas del Bronx",
+   "Abierto las 24 horas, todo el año",
+   "Jóvenes sin hogar de 16 a 24 años",
+   "Duchas, lavandería, comidas, gestión de casos"
+  ]
+ },
+ "nyc-streetwork-harlem": {
+  "en": [
+   "Safe Horizon Streetwork – Harlem Drop-In",
+   "Mon, Tue, Thu, Fri, Sat, Sun 12:00–17:00 (closed Wed)",
+   "Street-involved youth under 25",
+   "Meals, case management, housing referrals; new client intake 10:15–12:00, limited to 4 per day — arrive early"
+  ],
+  "es": [
+   "Safe Horizon Streetwork – Centro de Harlem",
+   "Lun, mar, jue, vie, sáb, dom 12:00–17:00 (cerrado mié)",
+   "Jóvenes en situación de calle menores de 25 años",
+   "Comidas, gestión de casos, referencias de vivienda; admisión de clientes nuevos 10:15–12:00, máximo 4 por día: llegue temprano"
+  ]
+ },
+ "nyc-harlem-va": {
+  "en": [
+   "Harlem VA Clinic – CRRC",
+   "Call first to confirm hours",
+   "Veterans who are homeless or at risk",
+   "11th floor, Room 1101; food and shelter help, housing, health care, employment; national hotline 1-877-424-3838, 24/7"
+  ],
+  "es": [
+   "Clínica VA de Harlem – CRRC",
+   "Llame primero para confirmar el horario",
+   "Veteranos sin hogar o en riesgo",
+   "Piso 11, sala 1101; ayuda con comida y refugio, vivienda, salud, empleo; línea nacional 1-877-424-3838, 24/7"
+  ]
+ },
+ "nyc-housing-works": {
+  "en": [
+   "Housing Works – Positive Health Project",
+   "Mon–Fri 9:00–20:00, Sat 10:00–18:00",
+   "People living with HIV, transgender people, people who use substances, and others",
+   "Harm-reduction drop-in with showers, testing, counseling; no insurance needed; housing by eligibility assessment"
+  ],
+  "es": [
+   "Housing Works – Positive Health Project",
+   "Lun–vie 9:00–20:00, sáb 10:00–18:00",
+   "Personas con VIH, personas transgénero, personas que usan sustancias y otros",
+   "Centro de reducción de daños con duchas, pruebas y consejería, sin necesidad de seguro; vivienda según evaluación de elegibilidad"
+  ]
+ },
+ "nyc-camba-homebase": {
+  "en": [
+   "CAMBA HomeBase – Bedford-Stuyvesant",
+   "Mon–Fri 9:00–16:00, walk-ins welcome",
+   "Families and individuals in housing crisis (by ZIP code area)",
+   "Eviction prevention, rent assistance, legal help; shelter beds require a DHS application — you cannot just walk in and stay"
+  ],
+  "es": [
+   "CAMBA HomeBase – Bedford-Stuyvesant",
+   "Lun–vie 9:00–16:00, puede llegar sin cita",
+   "Familias y personas en crisis de vivienda (según zona de código postal)",
+   "Prevención de desalojos, ayuda con la renta, ayuda legal; las camas de refugio requieren solicitud al DHS: no puede simplemente llegar y quedarse"
+  ]
+ },
+ "nyc-bowery-mission": {
+  "en": [
+   "The Bowery Mission",
+   "Three meals daily: breakfast 8:00, lunch 13:00, dinner 17:30",
+   "Anyone in need, no ID required",
+   "Open year-round, dine-in or takeout; brief chapel service 30 minutes before meals"
+  ],
+  "es": [
+   "The Bowery Mission",
+   "Tres comidas diarias: desayuno 8:00, almuerzo 13:00, cena 17:30",
+   "Cualquiera que lo necesite, sin identificación",
+   "Abierto todo el año, para comer allí o llevar; breve servicio religioso 30 minutos antes de las comidas"
+  ]
+ },
+ "nyc-holy-apostles": {
+  "en": [
+   "Holy Apostles Soup Kitchen",
+   "Hot meals Mon–Fri 10:30–12:30; food pantry Tue–Thu 13:30–16:00",
+   "Hot meals: everyone welcome, no screening",
+   "Food pantry: new visitors must register with ID and proof of address; confirm hours before going"
+  ],
+  "es": [
+   "Holy Apostles Soup Kitchen",
+   "Comidas calientes lun–vie 10:30–12:30; despensa mar–jue 13:30–16:00",
+   "Comidas calientes: todos bienvenidos, sin requisitos",
+   "Despensa: los visitantes nuevos deben registrarse con identificación y prueba de domicilio; confirme el horario antes de ir"
+  ]
+ },
+ "nyc-xavier": {
+  "en": [
+   "Xavier Mission – Welcome Table",
+   "Free meal every Sunday 13:00–15:00",
+   "Anyone, no registration needed",
+   "Sunday option; food pantry on the 2nd Saturday of each month, registration required"
+  ],
+  "es": [
+   "Xavier Mission – Welcome Table",
+   "Comida gratuita cada domingo 13:00–15:00",
+   "Cualquiera, sin registro",
+   "Opción para los domingos; despensa el 2.º sábado de cada mes, con registro"
+  ]
+ },
+ "nyc-foodbank-harlem": {
+  "en": [
+   "Food Bank For NYC – Community Kitchen",
+   "Community meals Mon, Wed, Fri 16:00–18:00; lunch for ages 60+ Mon–Fri from 12:00",
+   "All ages, families welcome",
+   "Bring ID showing date of birth; free farmers market distribution on the 2nd and 4th Tuesday monthly, by appointment"
+  ],
+  "es": [
+   "Food Bank For NYC – Cocina Comunitaria",
+   "Comidas comunitarias lun, mié, vie 16:00–18:00; almuerzo para mayores de 60 años lun–vie desde 12:00",
+   "Todas las edades, familias bienvenidas",
+   "Traiga identificación con fecha de nacimiento; distribución gratuita de productos frescos el 2.º y 4.º martes del mes, con cita"
+  ]
+ },
+ "nyc-bread-life": {
+  "en": [
+   "St. John's Bread & Life",
+   "Takeout meals 9:00–12:30; food pantry Mon–Thu 8:00–14:00",
+   "Takeout meals: everyone welcome, no ID needed",
+   "Food pantry: new guests register with ID and proof of address (shelter letter accepted); call to confirm days before going"
+  ],
+  "es": [
+   "St. John's Bread & Life",
+   "Comidas para llevar 9:00–12:30; despensa lun–jue 8:00–14:00",
+   "Comidas para llevar: todos bienvenidos, sin identificación",
+   "Despensa: los nuevos se registran con identificación y prueba de domicilio (se acepta carta del refugio); llame para confirmar los días antes de ir"
+  ]
+ },
+ "nyc-tcah": {
+  "en": [
+   "The Campaign Against Hunger – SuperPantry",
+   "Mon–Fri 9:30–17:30",
+   "Anyone in need; bringing ID recommended",
+   "Free self-select food supermarket; call to confirm before going"
+  ],
+  "es": [
+   "The Campaign Against Hunger – SuperPantry",
+   "Lun–vie 9:30–17:30",
+   "Cualquiera que lo necesite; se recomienda traer identificación",
+   "Supermercado de alimentos gratuito de autoservicio; llame para confirmar antes de ir"
+  ]
+ },
+ "nyc-masbia-boro-park": {
+  "en": [
+   "Masbia of Boro Park",
+   "Dinner Mon–Thu, last seating 18:30 (closed on Jewish holidays)",
+   "Everyone, no documents needed",
+   "Kosher, dine-in only, no takeout; food package once a week by appointment"
+  ],
+  "es": [
+   "Masbia de Boro Park",
+   "Cena lun–jue, último servicio 18:30 (cerrado en feriados judíos)",
+   "Todos, sin documentos",
+   "Comida kosher, solo para comer allí, no para llevar; paquete de alimentos una vez por semana con cita"
+  ]
+ },
+ "nyc-masbia-flatbush": {
+  "en": [
+   "Masbia of Flatbush",
+   "Dinner Mon–Thu, last seating 18:30 (closed on Jewish holidays)",
+   "Everyone, no documents needed",
+   "Kosher, dine-in only, no takeout; food package once a week by appointment"
+  ],
+  "es": [
+   "Masbia de Flatbush",
+   "Cena lun–jue, último servicio 18:30 (cerrado en feriados judíos)",
+   "Todos, sin documentos",
+   "Comida kosher, solo para comer allí, no para llevar; paquete de alimentos una vez por semana con cita"
+  ]
+ },
+ "nyc-masbia-queens": {
+  "en": [
+   "Masbia of Queens",
+   "Hot meals Mon–Thu 15:00–19:00 (closed on Jewish holidays)",
+   "Everyone, no ID needed",
+   "Dine-in, no appointment needed; food package by appointment, once every 7 days"
+  ],
+  "es": [
+   "Masbia de Queens",
+   "Comidas calientes lun–jue 15:00–19:00 (cerrado en feriados judíos)",
+   "Todos, sin identificación",
+   "Para comer allí, sin cita; paquete de alimentos con cita, una vez cada 7 días"
+  ]
+ },
+ "nyc-astoria-pantry": {
+  "en": [
+   "Astoria Food Pantry",
+   "Mon 8:00–10:30, Sat from 13:00 (check the organization's page for current hours)",
+   "Anyone, no ID or proof needed",
+   "Limit 1 bag per person present"
+  ],
+  "es": [
+   "Despensa de Alimentos de Astoria",
+   "Lun 8:00–10:30, sáb desde 13:00 (consulte la página de la organización para el horario actual)",
+   "Cualquiera, sin identificación ni pruebas",
+   "Límite de 1 bolsa por persona presente"
+  ]
+ },
+ "nyc-hour-children": {
+  "en": [
+   "Hour Children Community Food Pantry",
+   "Mon 2:00–4:00 PM, Tue 10:30 AM–12:30 PM, Thu 2:00–4:00 PM",
+   "Anyone in need",
+   "Entrance under the green canopy in the fenced parking lot on 11th St; call ahead to confirm"
+  ],
+  "es": [
+   "Despensa comunitaria de Hour Children",
+   "Lun. 14:00–16:00, mar. 10:30–12:30, jue. 14:00–16:00",
+   "Cualquier persona que lo necesite",
+   "Entrada bajo el toldo verde en el estacionamiento cercado de la calle 11; llame antes para confirmar"
+  ]
+ },
+ "nyc-pots": {
+  "en": [
+   "Part of the Solution (POTS)",
+   "Lunch Mon–Sat 12:30–3:00 PM; food pantry Mon–Sat 8:30–11:00 AM",
+   "Anyone in need",
+   "Food pantry once per month per household; registration required (ext. 101)"
+  ],
+  "es": [
+   "Part of the Solution (POTS)",
+   "Almuerzo lun.–sáb. 12:30–15:00; despensa lun.–sáb. 8:30–11:00",
+   "Cualquier persona que lo necesite",
+   "Despensa una vez al mes por hogar; requiere registro (ext. 101)"
+  ]
+ },
+ "nyc-abraham-house": {
+  "en": [
+   "Abraham House Food Program",
+   "Sat 9:00–11:00 AM",
+   "Anyone who comes to the door",
+   "Call ahead to confirm hours"
+  ],
+  "es": [
+   "Programa de alimentos de Abraham House",
+   "Sáb. 9:00–11:00",
+   "Cualquier persona que llegue a la puerta",
+   "Llame antes para confirmar el horario"
+  ]
+ },
+ "nyc-cityharvest-melrose": {
+  "en": [
+   "City Harvest Mobile Market – Melrose",
+   "2nd Saturday + 4th Wednesday monthly, 9:30–11:30 AM",
+   "Bronx residents only",
+   "Bring proof of address and bags/a cart; may change due to weather"
+  ],
+  "es": [
+   "Mercado móvil de City Harvest – Melrose",
+   "2.º sábado + 4.º miércoles del mes, 9:30–11:30",
+   "Solo residentes del Bronx",
+   "Traiga comprobante de domicilio y bolsas/un carrito; puede cambiar por el clima"
+  ]
+ },
+ "nyc-project-hospitality-food": {
+  "en": [
+   "Project Hospitality – Community Kitchen",
+   "Hot meals Tue & Thu 12:00–1:00 PM; food pantry Tue & Thu 9:00–11:00 AM, Wed 9:00 AM–12:00 PM",
+   "Anyone; no one is turned away",
+   "ID + proof of address recommended"
+  ],
+  "es": [
+   "Project Hospitality – Cocina comunitaria",
+   "Comidas calientes mar. y jue. 12:00–13:00; despensa mar. y jue. 9:00–11:00, mié. 9:00–12:00",
+   "Cualquier persona; no se rechaza a nadie",
+   "Se recomienda traer ID y comprobante de domicilio"
+  ]
+ },
+ "nyc-cityharvest-stapleton": {
+  "en": [
+   "City Harvest Mobile Market – Stapleton",
+   "1st Tuesday + 3rd Saturday monthly, 9:30–11:30 AM",
+   "Staten Island residents only",
+   "Bring proof of address and bags/a cart; may change due to weather"
+  ],
+  "es": [
+   "Mercado móvil de City Harvest – Stapleton",
+   "1.er martes + 3.er sábado del mes, 9:30–11:30",
+   "Solo residentes de Staten Island",
+   "Traiga comprobante de domicilio y bolsas/un carrito; puede cambiar por el clima"
+  ]
+ },
+ "nyc-shower-power": {
+  "en": [
+   "Shower Power @ Harlem United",
+   "Mon, Wed, Fri 9:30 AM–3:00 PM; Tue women-only 9:30 AM–1:30 PM",
+   "Anyone who needs a shower; free year-round",
+   "Hot showers, towels, new clothing, hygiene supplies; check the website before going"
+  ],
+  "es": [
+   "Shower Power @ Harlem United",
+   "Lun., mié., vie. 9:30–15:00; mar. solo mujeres 9:30–13:30",
+   "Cualquier persona que necesite ducharse; gratis todo el año",
+   "Duchas calientes, toallas, ropa nueva, artículos de higiene; consulte el sitio web antes de ir"
+  ]
+ },
+ "nyc-care-homeless": {
+  "en": [
+   "Care For the Homeless – East Broadway",
+   "Call first to confirm hours (24/7 phone line; same-day appointments available)",
+   "People experiencing homelessness / housing instability",
+   "Regardless of ability to pay; primary care / behavioral health / dental — call first to ask"
+  ],
+  "es": [
+   "Care For the Homeless – East Broadway",
+   "Llame primero para confirmar el horario (teléfono 24/7; citas el mismo día)",
+   "Personas sin hogar / con vivienda inestable",
+   "Sin importar la capacidad de pago; atención primaria / salud conductual / dental — llame primero"
+  ]
+ },
+ "nyc-chn-les": {
+  "en": [
+   "Community Healthcare Network – Lower East Side",
+   "Mon–Fri; call first to book and confirm",
+   "Low-income / uninsured welcome",
+   "Sliding-scale fees, English/Spanish service, walk-ins available"
+  ],
+  "es": [
+   "Community Healthcare Network – Lower East Side",
+   "Lun.–vie.; llame primero para reservar y confirmar",
+   "Personas de bajos ingresos / sin seguro bienvenidas",
+   "Tarifas según ingresos, atención en inglés/español, aceptan sin cita"
+  ]
+ },
+ "nyc-callen-lorde": {
+  "en": [
+   "Callen-Lorde Chelsea",
+   "Mon–Thu 8:15 AM–8:15 PM, Fri 9:45 AM–4:45 PM, Sat 9:00 AM–3:15 PM",
+   "Primarily the LGBTQ+ community; regardless of ability to pay",
+   "Primary care, sexual health, behavioral health, transgender health, HIV services"
+  ],
+  "es": [
+   "Callen-Lorde Chelsea",
+   "Lun.–jue. 8:15–20:15, vie. 9:45–16:45, sáb. 9:00–15:15",
+   "Principalmente la comunidad LGBTQ+; sin importar la capacidad de pago",
+   "Atención primaria, salud sexual, salud conductual, salud transgénero, servicios de VIH"
+  ]
+ },
+ "nyc-idnyc": {
+  "en": [
+   "IDNYC Enrollment Center – Union Square",
+   "Thu walk-ins, first come first served; other weekdays by appointment",
+   "NYC residents age 10+",
+   "People with no address / safety concerns can pick up their card here; see website for walk-in days in other boroughs"
+  ],
+  "es": [
+   "Centro de inscripción IDNYC – Union Square",
+   "Jue. sin cita, por orden de llegada; otros días laborables con cita",
+   "Residentes de NYC desde los 10 años",
+   "Personas sin domicilio / con preocupaciones de seguridad pueden recoger su tarjeta aquí; vea el sitio web para días sin cita en otros distritos"
+  ]
+ },
+ "nyc-nypl-snfl": {
+  "en": [
+   "Stavros Niarchos Foundation Library",
+   "Mon–Thu 8:00 AM–9:00 PM, Fri 8:00 AM–8:00 PM, weekends 10:00 AM–6:00 PM",
+   "Free and open to the public",
+   "Warm up from the cold, seating, Wi-Fi; library card needed for computers"
+  ],
+  "es": [
+   "Biblioteca Stavros Niarchos Foundation",
+   "Lun.–jue. 8:00–21:00, vie. 8:00–20:00, fines de semana 10:00–18:00",
+   "Gratis y abierto al público",
+   "Refugio del frío, asientos, Wi-Fi; se necesita tarjeta de biblioteca para las computadoras"
+  ]
+ },
+ "nyc-bpl-central": {
+  "en": [
+   "Brooklyn Public Library – Central",
+   "Mon–Thu 9:00 AM–8:00 PM, Fri–Sat 9:00 AM–6:00 PM, Sun 1:00–5:00 PM",
+   "Free and open to the public",
+   "Warm up from the cold, Wi-Fi, computers; IDNYC enrollment site on premises"
+  ],
+  "es": [
+   "Biblioteca Pública de Brooklyn – Central",
+   "Lun.–jue. 9:00–20:00, vie.–sáb. 9:00–18:00, dom. 13:00–17:00",
+   "Gratis y abierto al público",
+   "Refugio del frío, Wi-Fi, computadoras; punto de inscripción IDNYC en el lugar"
+  ]
+ },
+ "nyc-qpl-central": {
+  "en": [
+   "Queens Public Library – Central",
+   "Mon–Thu 10:00 AM–8:00 PM, Fri 10:00 AM–6:00 PM, Sat 10:00 AM–5:00 PM, Sun 12:00–5:00 PM",
+   "Free and open to the public",
+   "Warm up from the cold, Wi-Fi; IDNYC walk-ins on Fridays on site"
+  ],
+  "es": [
+   "Biblioteca Pública de Queens – Central",
+   "Lun.–jue. 10:00–20:00, vie. 10:00–18:00, sáb. 10:00–17:00, dom. 12:00–17:00",
+   "Gratis y abierto al público",
+   "Refugio del frío, Wi-Fi; IDNYC sin cita los viernes en el lugar"
+  ]
+ },
+ "nyc-sleep-penn": {
+  "en": [
+   "Penn Station area (approx.)",
+   "Overnight (approximate area)",
+   "People sleeping on the street",
+   "During extreme-cold Code Blue, any shelter/drop-in center must let you in directly without intake; call 311 for an outreach team, 911 if in danger"
+  ],
+  "es": [
+   "Zona de Penn Station (aprox.)",
+   "Durante la noche (zona aproximada)",
+   "Personas que duermen en la calle",
+   "Durante el frío extremo Code Blue, cualquier refugio/centro drop-in debe dejarle entrar directamente sin admisión; llame al 311 para un equipo de alcance, al 911 si hay peligro"
+  ]
+ },
+ "nyc-sleep-port-authority": {
+  "en": [
+   "Port Authority area (approx.)",
+   "Overnight (approximate area)",
+   "People sleeping on the street",
+   "Nearby Olivieri and 9th Ave drop-in centers are open 24 hours; in extreme cold call 311"
+  ],
+  "es": [
+   "Zona de Port Authority (aprox.)",
+   "Durante la noche (zona aproximada)",
+   "Personas que duermen en la calle",
+   "Los centros drop-in cercanos Olivieri y 9th Ave abren 24 horas; con frío extremo llame al 311"
+  ]
+ },
+ "nyc-sleep-grand-central": {
+  "en": [
+   "Grand Central area (approx.)",
+   "Overnight (approximate area)",
+   "People sleeping on the street",
+   "Do not stay on subway tracks or in tunnels — very dangerous; in extreme-cold Code Blue call 311 or go to a drop-in center"
+  ],
+  "es": [
+   "Zona de Grand Central (aprox.)",
+   "Durante la noche (zona aproximada)",
+   "Personas que duermen en la calle",
+   "No permanezca en las vías ni túneles del metro: es muy peligroso; con frío extremo Code Blue llame al 311 o vaya a un centro drop-in"
+  ]
+ }
+});
