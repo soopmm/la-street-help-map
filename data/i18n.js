@@ -86,8 +86,8 @@ window.PLACE_I18N = {
     es: ["The People Concern", "Llame para confirmar el horario de atención", "Todas las personas (zona oeste / Santa Monica)", "Proveedor principal de vivienda y alcance en la zona oeste; evaluación de vivienda y referencias."]
   },
   "lahsa-211": {
-    en: ["LAHSA & 211 LA", "211 hotline 24 hours; LAHSA shelter hotline 1-800-548-6047", "Everyone", "To find a bed tonight, call 211 first: follow the prompts for emergency food/shelter; they can refer you nearby and arrange transport. The office itself is not a shelter. In an emergency, call 911."],
-    es: ["LAHSA y 211 LA", "Línea 211 las 24 horas; línea de refugios de LAHSA 1-800-548-6047", "Todas las personas", "Para encontrar cama esta noche, llame primero al 211: siga las opciones de comida/refugio de emergencia; pueden referirlo cerca y ayudar con transporte. La oficina no es un refugio. En una emergencia, llame al 911."]
+    en: ["LAHSA & 211 LA", "211 hotline 24 hours; LAHSA shelter hotline 1-800-548-6047", "Everyone", "Through Dec 28: freezing temps in Antelope & Santa Clarita Valleys — call 211 for motel vouchers to get indoors. To find a bed tonight, call 211 first: follow the prompts for emergency food/shelter; they can refer you nearby and arrange transport. The office itself is not a shelter. In an emergency, call 911."],
+    es: ["LAHSA y 211 LA", "Línea 211 las 24 horas; línea de refugios de LAHSA 1-800-548-6047", "Todas las personas", "Hasta el 28 de diciembre: temperaturas bajo cero en Antelope Valley y Santa Clarita — llame al 211 por vales de motel para refugiarse. Para encontrar cama esta noche, llame primero al 211: siga las opciones de comida/refugio de emergencia; pueden referirlo cerca y ayudar con transporte. La oficina no es un refugio. En una emergencia, llame al 911."]
   },
   "parking-downtown": {
     en: ["Safe Parking LA – Downtown (area)", "Every night about 7:30pm-7:30am", "People living in their cars; must register (driver's license + vehicle papers; immigration status is NOT checked)", "Security, restrooms, and hand-washing on site. Apply first by phone (323) 210-3375 or email warmline@safeparkingla.org. Do NOT just drive to the lot. Exact lot is given after you register."],
@@ -1303,15 +1303,15 @@ Object.assign(window.PLACE_I18N, {
  "nyc-holy-apostles": {
   "en": [
    "Holy Apostles Soup Kitchen",
-   "Hot meals Mon–Fri 10:30–12:30; food pantry Tue–Thu 13:30–16:00",
+   "Hot meals Mon–Fri 10:30–12:30; food pantry Tue–Thu 13:30–14:30",
    "Hot meals: everyone welcome, no screening",
-   "Food pantry: new visitors must register with ID and proof of address; confirm hours before going"
+   "Christmas Day (Dec 25) hot meal served as usual, 10:30am–12:30pm. Food pantry: new visitors must register with ID and proof of address; confirm hours before going"
   ],
   "es": [
    "Holy Apostles Soup Kitchen",
-   "Comidas calientes lun–vie 10:30–12:30; despensa mar–jue 13:30–16:00",
+   "Comidas calientes lun–vie 10:30–12:30; despensa mar–jue 13:30–14:30",
    "Comidas calientes: todos bienvenidos, sin requisitos",
-   "Despensa: los visitantes nuevos deben registrarse con identificación y prueba de domicilio; confirme el horario antes de ir"
+   "El 25 de diciembre la comida caliente se sirve como siempre, 10:30–12:30. Despensa: los visitantes nuevos deben registrarse con identificación y prueba de domicilio; confirme el horario antes de ir"
   ]
  },
  "nyc-xavier": {
@@ -1333,13 +1333,13 @@ Object.assign(window.PLACE_I18N, {
    "Food Bank For NYC – Community Kitchen",
    "Community meals Mon, Wed, Fri 16:00–18:00; lunch for ages 60+ Mon–Fri from 12:00",
    "All ages, families welcome",
-   "Bring ID showing date of birth; free farmers market distribution on the 2nd and 4th Tuesday monthly, by appointment"
+   "Closed on major holidays (including Christmas Day, Dec 25). Bring ID showing date of birth; free farmers market distribution on the 2nd and 4th Tuesday monthly, by appointment"
   ],
   "es": [
    "Food Bank For NYC – Cocina Comunitaria",
    "Comidas comunitarias lun, mié, vie 16:00–18:00; almuerzo para mayores de 60 años lun–vie desde 12:00",
    "Todas las edades, familias bienvenidas",
-   "Traiga identificación con fecha de nacimiento; distribución gratuita de productos frescos el 2.º y 4.º martes del mes, con cita"
+   "Cerrado en días festivos importantes (incluido el 25 de diciembre). Traiga identificación con fecha de nacimiento; distribución gratuita de productos frescos el 2.º y 4.º martes del mes, con cita"
   ]
  },
  "nyc-bread-life": {
