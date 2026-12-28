@@ -780,7 +780,7 @@ window.PLACES=(window.PLACES||[]).concat(
    ]
   ],
   "who": "热餐所有人欢迎无审查",
-  "note": "12月25日圣诞节热餐照常10:30–12:30；食物银行新访客须登记带ID+住址证明；出发前确认时间",
+  "note": "节假日时间可能变动，出发前确认；食物银行新访客须登记带ID+住址证明",
   "source": "https://holyapostlesnyc.org/organizer/holy-apostles-soup-kitchen/",
   "verified": "2026-12-23"
  },
@@ -838,7 +838,7 @@ window.PLACES=(window.PLACES||[]).concat(
    ]
   ],
   "who": "全年龄，家庭欢迎",
-  "note": "重大节假日关闭（含12月25日圣诞节）；请带带出生日期的ID；免费农贸发放每月第2、4个周二需预约",
+  "note": "重大节假日关闭；请带带出生日期的ID；免费农贸发放每月第2、4个周二需预约",
   "source": "https://www.foodbanknyc.org/find-food/community-kitchen/",
   "verified": "2026-12-23"
  },

@@ -118,14 +118,14 @@ window.PLACES = [
   { id:"people-concern-sm", cat:["help","shelter"], name:"The People Concern（圣莫尼卡）", en:"The People Concern",
     lat:34.01329, lng:-118.48932, addr:"503 Olympic Blvd, Santa Monica, CA 90401", phone:"211",
     hoursText:"接入评估时间请电话确认", hours:[],
-    who:"所有人（西区/圣莫尼卡）", note:"西区主要住房与外展机构，可做住房评估与转介。",
-    source:"https://helpsheets.org/usa/ca/los-angeles/", verified:"2026-12-23" },
+    who:"所有人（西区/圣莫尼卡）", note:"西区主要住房与外展机构，可做住房评估与转介。注意：邻近的 SAMOSHEL 庇护所2027年1月1日起停止接收新转介并逐步关闭，想住先打211确认，不要指望直接走进去就有床；接入中心本身暂不关闭。",
+    source:"https://www.smdp.com/council-approves-safe-parking-lot-vehicle-living-ban-and-new-interim-housing-site/", verified:"2026-12-28" },
   { id:"lahsa-211", cat:["help","shelter"], name:"LAHSA / 211 求助接入", en:"LAHSA & 211 LA",
     lat:34.04928, lng:-118.25696, addr:"707 Wilshire Blvd, Los Angeles, CA 90017（办公室）", phone:"211",
     hoursText:"211 热线 24 小时；LAHSA 庇护热线 1-800-548-6047",
     hours:[[[0,1,2,3,4,5,6],"00:00","23:59"]],
-    who:"所有人", note:"12月28日前：羚羊谷/圣克拉丽塔谷冰冻低温，露宿者打211可申请汽车旅馆避寒券。找今晚的床位先打 211：按提示选紧急食物/庇护，可安排就近转介与交通。办公室本身不直接住宿。",
-    source:"https://helpsheets.org/usa/ca/los-angeles/", verified:"2026-12-23" },
+    who:"所有人", note:"至12月28日（周一）为止：羚羊谷/圣克拉丽塔谷冰冻低温，露宿者打211可申请汽车旅馆避寒券。找今晚的床位先打 211：按提示选紧急食物/庇护，可安排就近转介与交通。办公室本身不直接住宿。",
+    source:"https://homeless.lacounty.gov/news/2026-2027-winter-shelter-program/", verified:"2026-12-28" },
 
   // —— 安全停车（车宿）：只标区域，确切车位需先申请登记 ——
   { id:"parking-downtown", cat:["parking","shelter"], name:"安全停车 · 市中心区域", en:"Safe Parking LA – Downtown (area)",

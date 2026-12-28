@@ -82,12 +82,12 @@ window.PLACE_I18N = {
     es: ["Chrysalis (empleo)", "Abierto entre semana; llame para confirmar el horario", "Personas que buscan trabajo", "Ayuda gratis para buscar empleo, currículum, ropa para entrevistas y trabajos de transición."]
   },
   "people-concern-sm": {
-    en: ["The People Concern", "Call to confirm intake hours", "Everyone (Westside / Santa Monica)", "Main housing and outreach provider on the Westside; housing assessment and referrals."],
-    es: ["The People Concern", "Llame para confirmar el horario de atención", "Todas las personas (zona oeste / Santa Monica)", "Proveedor principal de vivienda y alcance en la zona oeste; evaluación de vivienda y referencias."]
+    en: ["The People Concern", "Call to confirm intake hours", "Everyone (Westside / Santa Monica)", "Main housing and outreach provider on the Westside; housing assessment and referrals. Note: the nearby SAMOSHEL shelter stops taking new referrals on Jan 1, 2027 and is winding down — call 211 first, do not count on walking in for a bed. The access center itself is not closing yet."],
+    es: ["The People Concern", "Llame para confirmar el horario de atención", "Todas las personas (zona oeste / Santa Monica)", "Proveedor principal de vivienda y alcance en la zona oeste; evaluación de vivienda y referencias. Aviso: el refugio SAMOSHEL cercano deja de aceptar nuevas referencias el 1 de enero de 2027 y está cerrando gradualmente: llame primero al 211, no cuente con entrar directamente por una cama. El centro de acceso en sí aún no cierra."]
   },
   "lahsa-211": {
-    en: ["LAHSA & 211 LA", "211 hotline 24 hours; LAHSA shelter hotline 1-800-548-6047", "Everyone", "Through Dec 28: freezing temps in Antelope & Santa Clarita Valleys — call 211 for motel vouchers to get indoors. To find a bed tonight, call 211 first: follow the prompts for emergency food/shelter; they can refer you nearby and arrange transport. The office itself is not a shelter. In an emergency, call 911."],
-    es: ["LAHSA y 211 LA", "Línea 211 las 24 horas; línea de refugios de LAHSA 1-800-548-6047", "Todas las personas", "Hasta el 28 de diciembre: temperaturas bajo cero en Antelope Valley y Santa Clarita — llame al 211 por vales de motel para refugiarse. Para encontrar cama esta noche, llame primero al 211: siga las opciones de comida/refugio de emergencia; pueden referirlo cerca y ayudar con transporte. La oficina no es un refugio. En una emergencia, llame al 911."]
+    en: ["LAHSA & 211 LA", "211 hotline 24 hours; LAHSA shelter hotline 1-800-548-6047", "Everyone", "Through Monday, Dec 28: freezing temps in Antelope & Santa Clarita Valleys — call 211 for motel vouchers to get indoors. To find a bed tonight, call 211 first: follow the prompts for emergency food/shelter; they can refer you nearby and arrange transport. The office itself is not a shelter. In an emergency, call 911."],
+    es: ["LAHSA y 211 LA", "Línea 211 las 24 horas; línea de refugios de LAHSA 1-800-548-6047", "Todas las personas", "Hasta el lunes 28 de diciembre: temperaturas bajo cero en Antelope Valley y Santa Clarita — llame al 211 por vales de motel para refugiarse. Para encontrar cama esta noche, llame primero al 211: siga las opciones de comida/refugio de emergencia; pueden referirlo cerca y ayudar con transporte. La oficina no es un refugio. En una emergencia, llame al 911."]
   },
   "parking-downtown": {
     en: ["Safe Parking LA – Downtown (area)", "Every night about 7:30pm-7:30am", "People living in their cars; must register (driver's license + vehicle papers; immigration status is NOT checked)", "Security, restrooms, and hand-washing on site. Apply first by phone (323) 210-3375 or email warmline@safeparkingla.org. Do NOT just drive to the lot. Exact lot is given after you register."],
@@ -1305,13 +1305,13 @@ Object.assign(window.PLACE_I18N, {
    "Holy Apostles Soup Kitchen",
    "Hot meals Mon–Fri 10:30–12:30; food pantry Tue–Thu 13:30–14:30",
    "Hot meals: everyone welcome, no screening",
-   "Christmas Day (Dec 25) hot meal served as usual, 10:30am–12:30pm. Food pantry: new visitors must register with ID and proof of address; confirm hours before going"
+   "Holiday hours may change — confirm before going. Food pantry: new visitors must register with ID and proof of address"
   ],
   "es": [
    "Holy Apostles Soup Kitchen",
    "Comidas calientes lun–vie 10:30–12:30; despensa mar–jue 13:30–14:30",
    "Comidas calientes: todos bienvenidos, sin requisitos",
-   "El 25 de diciembre la comida caliente se sirve como siempre, 10:30–12:30. Despensa: los visitantes nuevos deben registrarse con identificación y prueba de domicilio; confirme el horario antes de ir"
+   "El horario en días festivos puede cambiar: confirme antes de ir. Despensa: los visitantes nuevos deben registrarse con identificación y prueba de domicilio"
   ]
  },
  "nyc-xavier": {
@@ -1333,13 +1333,13 @@ Object.assign(window.PLACE_I18N, {
    "Food Bank For NYC – Community Kitchen",
    "Community meals Mon, Wed, Fri 16:00–18:00; lunch for ages 60+ Mon–Fri from 12:00",
    "All ages, families welcome",
-   "Closed on major holidays (including Christmas Day, Dec 25). Bring ID showing date of birth; free farmers market distribution on the 2nd and 4th Tuesday monthly, by appointment"
+   "Closed on major holidays. Bring ID showing date of birth; free farmers market distribution on the 2nd and 4th Tuesday monthly, by appointment"
   ],
   "es": [
    "Food Bank For NYC – Cocina Comunitaria",
    "Comidas comunitarias lun, mié, vie 16:00–18:00; almuerzo para mayores de 60 años lun–vie desde 12:00",
    "Todas las edades, familias bienvenidas",
-   "Cerrado en días festivos importantes (incluido el 25 de diciembre). Traiga identificación con fecha de nacimiento; distribución gratuita de productos frescos el 2.º y 4.º martes del mes, con cita"
+   "Cerrado en días festivos importantes. Traiga identificación con fecha de nacimiento; distribución gratuita de productos frescos el 2.º y 4.º martes del mes, con cita"
   ]
  },
  "nyc-bread-life": {
